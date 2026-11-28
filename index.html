@@ -1,0 +1,4192 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- legendario-page: v1 | generator: legendario -->
+  <meta name="generator" content="Legendario" />
+  <title>Sharp | Video Content and Websites for Australian Tradies</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- SLOT:META_PIXEL -->
+  <!-- SLOT:GA4 -->
+  <!-- SLOT:HEAD_CUSTOM -->
+
+  <style>
+    /* ==========================================================================
+       SHARP — OBSIDIAN DARK (#0C100D) + ARCHITECTURAL TEXTURES + ACID-LIME
+       TIPOGRAFIA: INTER (BASE) + SYNE (DISPLAY / DESTAQUES) — LEGENDARIO
+       ========================================================================== */
+    :root {
+      /* 60% — Base / Atmosfera (#0C100D Obsidian) */
+      --bg-canvas: #0C100D;
+      --bg-canvas-deep: #070908;
+      --bg-canvas-subtle: #111512;
+
+      /* 30% — Estrutura, Superfícies & Tipografia */
+      --bg-surface: #121713;
+      --bg-surface-elevated: #171E18;
+      --bg-surface-frosted: rgba(12, 16, 13, 0.86);
+      --bg-card: linear-gradient(180deg, rgba(22, 28, 23, 0.86) 0%, rgba(12, 16, 13, 0.96) 100%);
+
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-hover: rgba(183, 235, 43, 0.42);
+      --grid-line: rgba(183, 235, 43, 0.032);
+      --grid-major: rgba(255, 255, 255, 0.045);
+
+      --text-heading: #F5F7F5;
+      --text-body: #A4B0A7;
+      --text-muted: #76847A;
+
+      /* 10% — Acento Acid-Lime & Neon Emerald Glow */
+      --accent-primary: #B7EB2B;
+      --accent-bright: #D6FF5C;
+      --accent-emerald: #2CE64F;
+      --accent-ink: #0C100D;
+
+      /* Tipografia: Inter (Base) + Syne (Display / Destaques) */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-syne: 'Syne', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --container-max: 1200px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-card: 0 22px 56px rgba(0, 0, 0, 0.54);
+      --ease-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* ===== efeitos ===== */
+    /* efeito: rolagem-suave */
+    html {
+      scroll-behavior: auto;
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    /* fim do efeito: rolagem-suave */
+
+    /* Textura Tátil de Construção Civil + Malha Blueprint de Obra no Fundo */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+      background-size: 48px 48px, 48px 48px, 192px 192px, 192px 192px;
+      background-position: center top;
+      color: var(--text-body);
+      line-height: 1.6;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Textura Sutil de Concreto / Reboco (GPU Static Overlay, zero repaint) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Guias Verticais Estruturais de Planta Baixa (Desktop) */
+    .blueprint-rails {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 2rem));
+      border-left: 1px dashed rgba(183, 235, 43, 0.075);
+      border-right: 1px dashed rgba(183, 235, 43, 0.075);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* efeito: progresso-da-leitura */
+    .progresso-leitura {
+      --progresso-cor: var(--accent-primary);
+      --progresso-altura: 3px;
+      --progresso-topo: 0px;
+      position: fixed;
+      z-index: 1200;
+      left: 0;
+      right: 0;
+      top: var(--progresso-topo);
+      height: var(--progresso-altura);
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-primary), var(--accent-bright));
+      transform: scaleX(var(--progresso, 0));
+      transform-origin: left center;
+      pointer-events: none;
+    }
+    @supports (animation-timeline: scroll()) {
+      .progresso-leitura {
+        animation-name: progresso-leitura-enche;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+      }
+    }
+    @keyframes progresso-leitura-enche {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    /* fim do efeito: progresso-da-leitura */
+
+    /* Fluxo limpo do conteúdo principal (sem sobreposição do rodapé) */
+    main#main-content {
+      position: relative;
+      z-index: 1;
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+      background-size: 48px 48px, 48px 48px, 192px 192px, 192px 192px;
+      background-position: center top;
+    }
+
+    /* efeito: entrada-da-primeira-tela */
+    [data-primeira-tela] { --entra-duracao: 880ms; --entra-y: 14px; --entra-escala: 1; --entra-opacidade: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-primeira-tela] {
+        animation: primeira-tela-entra var(--entra-duracao) var(--ease-entrada) var(--atraso, 0ms) backwards;
+      }
+    }
+    @keyframes primeira-tela-entra {
+      from { opacity: var(--entra-opacidade); translate: 0 var(--entra-y); scale: var(--entra-escala); }
+    }
+    /* fim do efeito: entrada-da-primeira-tela */
+
+    /* efeito: titulo-palavra-por-palavra */
+    .titulo-palavras .palavra {
+      display: inline-block;
+      overflow: visible clip;
+      padding: 0.12em 0;
+      margin: -0.12em 0;
+      vertical-align: top;
+    }
+    .titulo-palavras .palavra > span { display: inline-block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .titulo-palavras .palavra > span {
+        animation: palavra-sobe 960ms var(--ease-entrada) calc(90ms + var(--i, 0) * 42ms) both;
+      }
+    }
+    @keyframes palavra-sobe {
+      from { translate: 0 118%; }
+      to { translate: 0 0; }
+    }
+    /* fim do efeito: titulo-palavra-por-palavra */
+
+    /* efeito: destaque-de-palavra */
+    .destaque-traco {
+      --destaque-cor: rgba(183, 235, 43, 0.24);
+      --destaque-altura: 0.26em;
+      --destaque-base: 0.04em;
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+    }
+    .destaque-traco::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: -0.06em;
+      right: -0.06em;
+      bottom: var(--destaque-base);
+      height: var(--destaque-altura);
+      background: var(--destaque-cor);
+      border-radius: 4px;
+      transform-origin: left center;
+    }
+    .js .destaque-traco[data-destaque]::before {
+      transform: scaleX(0);
+      transition: transform 0.85s var(--ease-entrada);
+    }
+    .js .destaque-traco[data-destaque].visivel::before {
+      transform: scaleX(1);
+    }
+    /* fim do efeito: destaque-de-palavra */
+
+    /* efeito: cards-que-se-levantam */
+    [data-levanta] { perspective: var(--levanta-perspectiva, 1400px); }
+    @media (max-width: 767px) { [data-levanta] { perspective: none; } }
+    /* fim do efeito: cards-que-se-levantam */
+
+    /* efeito: tracejado-que-corre */
+    [data-corre] { --corre-cor: var(--accent-primary); --corre-espessura: 1.6; --corre-traco: 7; --corre-vao: 9; --corre-passo: 1.3s; }
+    [data-corre-linha] {
+      fill: none;
+      stroke: var(--corre-cor);
+      stroke-width: var(--corre-espessura);
+      stroke-linecap: round;
+      stroke-dasharray: var(--corre-traco) var(--corre-vao);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-corre-linha] { animation: corre-passo var(--corre-passo) linear infinite; }
+      [data-corre="volta"] [data-corre-linha] { animation-direction: reverse; }
+      [data-corre][data-pausado] [data-corre-linha] { animation-play-state: paused; }
+    }
+    @keyframes corre-passo {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: calc((var(--corre-traco) + var(--corre-vao)) * -1px); }
+    }
+    /* fim do efeito: tracejado-que-corre */
+
+    /* ==========================================================================
+       DIVISORES DE SEÇÃO — CONSTRUÇÃO CIVIL / RÉGUA LASER / PLANTA BAIXA
+       ========================================================================== */
+    .section-divider-blueprint {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .section-divider-blueprint svg {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 2000;
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      padding: 0.7rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: top 0.2s var(--ease-entrada);
+    }
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* Tipografia Dual-Font: Inter + Syne */
+    h1, h2, h3 {
+      font-family: var(--font-sans);
+      color: var(--text-heading);
+      margin: 0;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .syne-accent {
+      font-family: var(--font-syne);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--accent-primary);
+    }
+
+    p { margin: 0; text-wrap: pretty; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Regra #4: Zero box-shadow/border/background em imagens transparentes */
+    .brand-logo-img {
+      height: 26px;
+      width: auto;
+      display: block;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      position: relative;
+      overflow: visible;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.92rem;
+      border-radius: 9999px;
+      background: rgba(183, 235, 43, 0.10);
+      border: 1px solid rgba(183, 235, 43, 0.28);
+      color: var(--text-heading);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px rgba(183, 235, 43, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       BOTÕES LUMINOSOS (INNER-GLOW + LEI 04 ANTI-QUEBRA)
+       ========================================================================== */
+    .btn, .btn-primary, .btn-secondary {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      word-break: keep-all !important;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-radius: 9999px;
+      padding: 0.88rem 1.75rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.26s var(--ease-entrada), box-shadow 0.26s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .btn-primary {
+      background: radial-gradient(65% 85% at 50% 108%, #F4FFBF 0%, #C6F83E 42%, #8AD614 100%);
+      color: #090D0A;
+      border: 1.5px solid rgba(235, 255, 168, 0.85);
+      box-shadow:
+        0 0 0 4px rgba(183, 235, 43, 0.12),
+        0 10px 32px rgba(142, 224, 24, 0.34),
+        inset 0 2px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -8px 18px rgba(255, 255, 220, 0.45);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-20deg);
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+      animation: btnShimmer 5.4s var(--ease-entrada) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShimmer {
+      0%, 72% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(140%) skewX(-20deg); }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 5px rgba(183, 235, 43, 0.20),
+        0 16px 42px rgba(164, 240, 36, 0.45),
+        inset 0 2px 8px rgba(255, 255, 255, 0.7),
+        inset 0 -10px 22px rgba(255, 255, 230, 0.55);
+    }
+
+    .btn-primary:active { transform: translateY(0) scale(0.985); }
+
+    .btn-secondary {
+      background: rgba(12, 16, 13, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-heading);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(183, 235, 43, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark-pill {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-heading);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.56rem 1.25rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-dark-pill:hover {
+      background: var(--accent-primary);
+      color: var(--accent-ink);
+      border-color: var(--accent-bright);
+    }
+
+    .btn-spark { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ==========================================================================
+       NAVBAR — LEI 05 (100% TOPO -> CÁPSULA FLUTUANTE ANTI-PIERCING)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      z-index: 1000;
+      padding: 1.05rem 0;
+      transform: translateZ(0);
+      will-change: transform;
+      transition: padding 0.3s var(--ease-entrada);
+    }
+
+    .navbar-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: background-color 0.3s var(--ease-entrada), border-color 0.3s var(--ease-entrada), box-shadow 0.3s var(--ease-entrada), padding 0.3s var(--ease-entrada), border-radius 0.3s var(--ease-entrada);
+    }
+
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      transition: gap 0.3s ease;
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #D5DDD7;
+      text-decoration: none;
+      white-space: nowrap !important;
+      transition: color 0.2s ease;
+      padding: 0.25rem 0;
+    }
+    .nav-link:hover { color: var(--accent-primary); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+    .hamburger-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-heading);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 0.52rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .site-header.is-scrolled { padding: 0.6rem 0; }
+    .site-header.is-scrolled .navbar-container {
+      width: fit-content !important;
+      max-width: min(1140px, calc(100% - 2rem)) !important;
+      margin: 0 auto !important;
+      background: var(--bg-surface-frosted);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px !important;
+      padding: 0.45rem 1.6rem !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
+      gap: 1.3rem !important;
+    }
+    .site-header.is-scrolled .nav-menu { gap: 1.15rem !important; }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(7, 9, 8, 0.97);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 1.75rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-entrada), visibility 0.28s ease;
+    }
+    .mobile-drawer.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .mobile-drawer-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-heading);
+      border-radius: 9999px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-drawer-nav {
+      list-style: none;
+      margin: 0 0 2rem 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .mobile-drawer-nav a {
+      font-family: var(--font-syne);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 1 — HERO COM VÍDEO FULL-WIDTH NO FUNDO VINCULADO AO SCROLL
+       ========================================================================== */
+    #sec-hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 9rem 0 5.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--bg-canvas);
+    }
+
+    /* Camada Full-Width do Vídeo de Fundo Vinculado ao Scroll (Recuo + Parallax) */
+    .hero-bg-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-bg-video-wrap {
+      position: absolute;
+      inset: -6% 0;
+      width: 100%;
+      height: 112%;
+      transform: scale(1.16);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .hero-bg-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      filter: brightness(0.46) contrast(1.08) saturate(1.08);
+    }
+
+    /* Scrim Cinematográfico + Grade Blueprint sobre o Vídeo Full-Width */
+    .hero-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 18%, rgba(183, 235, 43, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(12, 16, 13, 0.78) 0%, rgba(12, 16, 13, 0.42) 40%, rgba(12, 16, 13, 0.78) 76%, #0C100D 100%);
+      pointer-events: none;
+    }
+
+    .hero-bg-blueprint-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(183, 235, 43, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(183, 235, 43, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 82%);
+      pointer-events: none;
+    }
+
+    .hero-center {
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 5.6vw, 4.65rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      color: #D2DCD5;
+      max-width: 58ch;
+      line-height: 1.6;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Palco Inferior do Hero com Arco Luminoso + 2 Cards SVG Alinhados */
+    .hero-arc-stage {
+      position: relative;
+      margin-top: 4.5rem;
+      padding-top: 2rem;
+      z-index: 3;
+    }
+
+    .hero-horizon-arc {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, 118%);
+      height: 200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-bento-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.45rem;
+      align-items: stretch;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .bento-glass-card {
+      background:
+        radial-gradient(ellipse 90% 42% at 50% 105%, rgba(44, 230, 79, 0.20) 0%, rgba(183, 235, 43, 0.06) 45%, transparent 75%),
+        rgba(12, 16, 13, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-xl);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .bento-glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1.5rem;
+      right: 1.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(183, 235, 43, 0.48), transparent);
+    }
+
+    .bento-svg-stage {
+      width: 100%;
+      height: 146px;
+      border-radius: 14px;
+      background: rgba(8, 11, 9, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bento-svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hero-bento-title {
+      font-family: var(--font-syne);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-bento-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.55;
+      margin-top: 0.45rem;
+    }
+
+    /* Animações SVG GPU-Composited */
+    .svg-eq-bar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: eqPulse 3.1s var(--ease-entrada) infinite alternate;
+    }
+    .svg-eq-bar:nth-child(2n) { animation-duration: 2.5s; animation-delay: -0.8s; }
+    .svg-eq-bar:nth-child(3n) { animation-duration: 3.7s; animation-delay: -1.4s; }
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.45); opacity: 0.65; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .svg-node-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodePing 2.8s var(--ease-entrada) infinite;
+    }
+    @keyframes nodePing {
+      0% { transform: scale(0.8); opacity: 0.88; }
+      70% { transform: scale(2.15); opacity: 0; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    .svg-float-layer { animation: floatLayer 4.6s ease-in-out infinite alternate; }
+    .svg-float-layer-2 { animation: floatLayer 4.6s ease-in-out -1.5s infinite alternate; }
+    @keyframes floatLayer {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+
+    .svg-spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 22s linear infinite;
+    }
+    .svg-spin-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 30s linear infinite reverse;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .svg-playhead {
+      animation: playheadSweep 4.8s ease-in-out infinite alternate;
+    }
+    @keyframes playheadSweep {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(260px); }
+    }
+
+    /* ==========================================================================
+       SEÇÃO 2 — THE GAP (#sec-gap) — ESCULTURA SVG CINÉTICA DA LOGO SHARP NO SCROLL
+       ========================================================================== */
+    #sec-gap {
+      padding: clamp(5rem, 9vw, 8.5rem) 0;
+    }
+
+    .gap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(2.5rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .gap-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.35rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.05rem, 3.9vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+    }
+
+    .gap-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 1rem;
+      line-height: 1.66;
+      color: var(--text-body);
+    }
+
+    .gap-paragraphs p:last-child {
+      color: var(--text-heading);
+      font-weight: 500;
+    }
+
+    /* Palco Persona Tradie: Transformação "Invisível Online -> Foco Sharp" no Scroll */
+    .gap-persona-stage {
+      position: relative;
+      border-radius: 26px;
+      background: #080B09;
+      border: 1px solid rgba(183, 235, 43, 0.22);
+      aspect-ratio: 4 / 3.35;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      isolation: isolate;
+    }
+
+    .gap-persona-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gap-persona-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    /* Camada traseira: presença fraca / apagada ("invisible online") */
+    .gap-persona-dim {
+      z-index: 1;
+      filter: grayscale(100%) brightness(0.34) contrast(0.85) blur(3px);
+      transform: scale(1.04);
+    }
+
+    /* Camada frontal: foco nítido e cinematográfico revelado pelo feixe laser no scroll */
+    .gap-persona-sharp {
+      z-index: 2;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+
+    .gap-persona-sharp img {
+      filter: contrast(1.08) saturate(1.12) brightness(1.02);
+    }
+
+    .gap-persona-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 85% 85% at 50% 50%, transparent 48%, rgba(7, 10, 8, 0.72) 100%),
+        linear-gradient(180deg, rgba(12, 16, 13, 0.22) 0%, transparent 30%, rgba(12, 16, 13, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    /* Feixe vertical laser Sharp que varre a imagem no scroll */
+    .gap-shutter-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      z-index: 4;
+      background: linear-gradient(180deg, rgba(183, 235, 43, 0.15) 0%, #D6FF5C 50%, rgba(183, 235, 43, 0.15) 100%);
+      box-shadow: 0 0 22px 4px rgba(183, 235, 43, 0.65);
+      pointer-events: none;
+      will-change: left;
+    }
+
+    .gap-shutter-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(12, 16, 13, 0.92);
+      border: 1.5px solid #B7EB2B;
+      box-shadow: 0 0 18px rgba(183, 235, 43, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gap-viewfinder-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 3 — CAPABILITIES BENTO GRID (100% SVGS ALINHADOS — ZERO FOTOS!)
+       ========================================================================== */
+    #sec-capabilities {
+      padding: clamp(5rem, 9vw, 8.5rem) 0;
+      background: radial-gradient(ellipse 65% 45% at 50% 42%, rgba(183, 235, 43, 0.07) 0%, transparent 72%);
+    }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto clamp(2.75rem, 4.5vw, 3.75rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .capabilities-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    #card-cap-1 { grid-column: span 7; }
+    #card-cap-2 { grid-column: span 5; }
+    #card-cap-3 { grid-column: span 5; }
+    #card-cap-4 { grid-column: span 7; }
+
+    .cap-card {
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 105%, rgba(44, 230, 79, 0.20) 0%, rgba(183, 235, 43, 0.05) 45%, transparent 75%),
+        var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.32s var(--ease-entrada), border-color 0.25s ease;
+    }
+
+    .cap-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    /* Card 1 Destaque Acid-Lime */
+    #card-cap-1 {
+      background: linear-gradient(155deg, #C7F73E 0%, #A9DE1C 100%);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: var(--accent-ink);
+      box-shadow: 0 22px 54px rgba(183, 235, 43, 0.16);
+    }
+    #card-cap-1 .cap-label { color: rgba(12, 16, 13, 0.72); }
+    #card-cap-1 h3 { color: #0C100D; }
+    #card-cap-1 .cap-desc { color: rgba(12, 16, 13, 0.84); }
+    #card-cap-1 .cap-svg-stage {
+      background: rgba(12, 16, 13, 0.92);
+      border-color: rgba(12, 16, 13, 0.22);
+    }
+
+    .cap-card-copy {
+      padding: 1.9rem 1.9rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cap-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Ícone Squircle Luminoso estilo Glass-Rim (referência) */
+    .cap-squircle-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(88% 46% at 50% 108%, rgba(214, 255, 92, 0.88) 0%, rgba(183, 235, 43, 0.34) 46%, transparent 78%),
+        #080B09;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 -8px 14px rgba(183, 235, 43, 0.68),
+        inset 0 -1.5px 4px rgba(244, 255, 191, 0.92),
+        0 10px 22px -4px rgba(132, 224, 24, 0.32);
+    }
+
+    .cap-squircle-badge svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .cap-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      font-weight: 500;
+    }
+
+    .cap-card h3 {
+      font-family: var(--font-syne);
+      font-size: clamp(1.38rem, 2vw, 1.72rem);
+      font-weight: 700;
+      line-height: 1.16;
+    }
+
+    .cap-desc {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.58;
+      max-width: 48ch;
+    }
+
+    /* Palco SVG Animado Simétrico e Centralizado (100% SVG, ZERO fotos!) */
+    .cap-svg-stage {
+      margin: 0 1.25rem 1.25rem;
+      height: 224px;
+      padding: 0.75rem;
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(44, 230, 79, 0.20) 0%, transparent 70%),
+        rgba(8, 11, 9, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cap-svg-stage svg {
+      width: 100%;
+      height: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       SEÇÃO 4 — THE WORK (#sec-work) — CARROSSEL VERTICAL 9:16 (6 VÍDEOS ORIGINAIS)
+       ========================================================================== */
+    #sec-work {
+      padding: clamp(5rem, 9vw, 8rem) 0;
+    }
+
+    #sec-work .work-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      max-width: 680px;
+    }
+
+    #sec-work .work-subtitle { font-size: 1.02rem; color: var(--text-body); }
+    #sec-work .work-controls { display: flex; align-items: center; gap: 0.65rem; }
+
+    #sec-work .work-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent-primary);
+      background: rgba(183, 235, 43, 0.08);
+      border: 1px solid rgba(183, 235, 43, 0.25);
+      padding: 0.48rem 1rem;
+      border-radius: 9999px;
+      letter-spacing: 0.06em;
+    }
+
+    #sec-work .work-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-entrada);
+    }
+
+    #sec-work .work-nav-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-ink);
+      transform: translateY(-1px);
+    }
+
+    #sec-work .work-carousel-viewport { overflow: hidden; padding: 0.4rem 0 1rem; }
+
+    #sec-work .work-carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      transition: transform 0.55s var(--ease-entrada);
+      will-change: transform;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #sec-work .work-reel-card {
+      flex: 0 0 calc((100% - 2.5rem) / 3);
+      min-width: 260px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-entrada), box-shadow 0.3s ease;
+    }
+
+    #sec-work .work-reel-card:hover {
+      border-color: rgba(183, 235, 43, 0.35);
+      transform: translateY(-3px);
+    }
+
+    #sec-work .work-reel-card.is-active {
+      border-color: rgba(183, 235, 43, 0.65);
+      box-shadow: 0 18px 46px rgba(183, 235, 43, 0.14);
+    }
+
+    #sec-work .work-reel-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-canvas-deep);
+      position: relative;
+    }
+
+    #sec-work .work-reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #sec-work .work-reel-caption {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.15rem 0.35rem 0.25rem;
+      color: var(--text-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    #sec-work .work-reel-card.is-active .work-reel-caption { color: var(--text-heading); }
+
+    #sec-work .work-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-canvas-deep);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    #sec-work .work-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    #sec-work .work-footnote {
+      margin-top: 1.5rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 5 — THE PROCESS (LINHA DO TEMPO RÉGUA LUMINOSA COM CURVA NO SCROLL)
+       ========================================================================== */
+    #sec-process {
+      padding: clamp(5rem, 9vw, 8.5rem) 0;
+      position: relative;
+    }
+
+    .process-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Container Editorial da Timeline (Inspirado na Régua Luminosa com Curva) */
+    .process-timeline-stage {
+      position: relative;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse 46% 78% at 100% 50%, rgba(183, 235, 43, 0.24) 0%, rgba(44, 230, 79, 0.08) 42%, transparent 72%),
+        linear-gradient(180deg, rgba(16, 21, 17, 0.94) 0%, rgba(10, 14, 11, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 3.5vw, 3rem);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Régua lateral vertical com marcações milimétricas */
+    .process-ruler-ticks {
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 112px;
+      width: 24px;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Trilho Vertical Luminoso com Curva Orgânica que acompanha a etapa ativa */
+    .process-rail-track {
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 136px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent 0%, rgba(183, 235, 43, 0.28) 12%, rgba(183, 235, 43, 0.28) 88%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .process-rail-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #2CE64F 0%, #B7EB2B 65%, #E4FF8F 100%);
+      box-shadow: 0 0 14px rgba(183, 235, 43, 0.65);
+      transform-origin: top center;
+      transform: scaleY(0.18);
+      transition: transform 0.45s var(--ease-entrada);
+      will-change: transform;
+    }
+
+    /* Indicador Flutuante da Curva + Emblema Circular Duplo Chevron (Estilo Referência) */
+    .process-active-notch {
+      position: absolute;
+      left: 118px;
+      top: 64px;
+      width: 78px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 3;
+      transform: translateY(-50%);
+      transition: top 0.45s var(--ease-entrada);
+      will-change: top;
+      display: flex;
+      align-items: center;
+    }
+
+    .process-notch-curve {
+      width: 26px;
+      height: 120px;
+      flex-shrink: 0;
+    }
+
+    .process-notch-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      margin-left: -4px;
+      background:
+        radial-gradient(88% 45% at 50% 108%, rgba(214, 255, 92, 0.88) 0%, rgba(183, 235, 43, 0.30) 45%, transparent 76%),
+        #090C0A;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 -8px 14px rgba(183, 235, 43, 0.72),
+        inset 0 -1.5px 4px rgba(244, 255, 191, 0.92),
+        0 10px 24px rgba(132, 224, 24, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .process-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-row {
+      display: grid;
+      grid-template-columns: 96px 104px minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.25rem 1.75rem;
+      align-items: center;
+      padding: 2.15rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      transition: background-color 0.28s ease;
+    }
+
+    .process-row:last-child {
+      border-bottom: none;
+    }
+
+    .process-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-align: right;
+      padding-right: 0.75rem;
+      position: relative;
+      transition: color 0.3s ease, transform 0.35s var(--ease-entrada), font-size 0.3s ease;
+    }
+
+    .process-num::after {
+      content: '';
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      width: 12px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: background-color 0.3s ease, width 0.3s ease;
+    }
+
+    .process-rail-spacer {
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .process-title {
+      font-family: var(--font-syne);
+      font-size: clamp(1.32rem, 2.15vw, 1.85rem);
+      font-weight: 700;
+      color: rgba(245, 247, 245, 0.56);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      transition: color 0.3s ease, transform 0.35s var(--ease-entrada);
+    }
+
+    .process-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      max-width: 48ch;
+      transition: color 0.3s ease;
+    }
+
+    /* Estado Ativo da Etapa na Timeline */
+    .process-row.is-active .process-num,
+    .process-row:hover .process-num {
+      color: var(--accent-bright);
+      transform: translateX(-4px) scale(1.12);
+    }
+
+    .process-row.is-active .process-num::after,
+    .process-row:hover .process-num::after {
+      background: var(--accent-primary);
+      width: 18px;
+    }
+
+    .process-row.is-active .process-title,
+    .process-row:hover .process-title {
+      color: var(--text-heading);
+      transform: translateX(8px);
+    }
+
+    .process-row.is-active .process-desc,
+    .process-row:hover .process-desc {
+      color: #D2DCD5;
+    }
+
+    /* ==========================================================================
+       CURSOR CUSTOMIZADO 3D GLASS (ACID-LIME CRYSTAL POINTER — DESKTOP FINE)
+       ========================================================================== */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: none !important;
+      }
+    }
+
+    .sharp-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      width: 34px;
+      height: 34px;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform, opacity;
+      transition: opacity 0.2s ease;
+    }
+
+    .sharp-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .sharp-cursor-inner {
+      width: 100%;
+      height: 100%;
+      transform-origin: 4px 4px;
+      transition: transform 0.22s var(--ease-entrada), filter 0.22s ease;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(183, 235, 43, 0.28));
+    }
+
+    .sharp-cursor.is-hovering .sharp-cursor-inner {
+      transform: scale(1.18) rotate(-4deg);
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(183, 235, 43, 0.62));
+    }
+
+    .sharp-cursor.is-pressed .sharp-cursor-inner {
+      transform: scale(0.90) rotate(-2deg);
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .sharp-cursor { display: none !important; }
+    }
+
+    /* ==========================================================================
+       SEÇÃO 6 & 7 — PROOF (IMAGENS ENTRE PALAVRAS) + FOUNDATION FIRST (PIPELINE)
+       ========================================================================== */
+    /* efeito: imagens-no-titulo */
+    [data-imagens-no-titulo] {
+      --imagens-titulo-acento: var(--accent-primary);
+    }
+    .palavra-imagem {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      height: 0.86em;
+      margin: 0 0.08em;
+      vertical-align: -0.10em;
+      line-height: 0;
+    }
+    .palavra-imagem--capsula {
+      width: 2.05em;
+      border-radius: 999px;
+      box-shadow: 0 0 0 1px rgba(183, 235, 43, 0.32), 0 14px 32px -8px rgba(0, 0, 0, 0.65);
+      background: var(--bg-canvas-deep);
+    }
+    .palavra-imagem--capsula img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .palavra-imagem--icone {
+      width: 0.98em;
+      border-radius: 0.26em;
+      background:
+        radial-gradient(85% 42% at 50% 106%, rgba(214, 255, 92, 0.85) 0%, rgba(183, 235, 43, 0.32) 45%, transparent 78%),
+        #090C0A;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 -7px 12px rgba(183, 235, 43, 0.65),
+        inset 0 -1.5px 3px rgba(244, 255, 191, 0.92),
+        0 10px 24px -4px rgba(132, 224, 24, 0.34);
+      color: var(--accent-bright);
+    }
+    .palavra-imagem--icone svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0.52em;
+      height: 0.52em;
+      transform: translate(-50%, -50%);
+    }
+    @media (max-width: 767px) {
+      .palavra-imagem--sem-celular { display: none; }
+    }
+    .js [data-imagens-no-titulo] { visibility: hidden; }
+    .js [data-imagens-no-titulo].imagens-titulo--pronto { visibility: visible; }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-imagens-no-titulo] { visibility: visible; }
+    }
+    /* fim do efeito: imagens-no-titulo */
+
+    #sec-proof {
+      padding: clamp(5rem, 9vw, 8rem) 0;
+    }
+
+    .proof-manifesto-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 60% at 50% 50%, rgba(183, 235, 43, 0.09) 0%, transparent 72%),
+        rgba(14, 18, 15, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 28px;
+      padding: clamp(3.25rem, 6.5vw, 5.5rem) clamp(1.5rem, 4.5vw, 4rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .proof-manifesto-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(183, 235, 43, 0.52), transparent);
+    }
+
+    .proof-manifesto-title {
+      font-family: var(--font-syne);
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.15rem;
+      border-radius: 9999px;
+      background: rgba(183, 235, 43, 0.09);
+      border: 1px solid rgba(183, 235, 43, 0.28);
+    }
+
+    .proof-manifesto-text {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 3.55vw, 3.05rem);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      color: var(--text-heading);
+      max-width: 960px;
+      margin: 0 auto;
+      text-wrap: balance;
+    }
+
+    .proof-no-orphan {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* SEÇÃO 7 — FOUNDATION FIRST (SISTEMA BASE + AMPLIFICADOR DE DEMANDA) */
+    #sec-foundation { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
+
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(2.25rem, 5vw, 4.75rem);
+      align-items: center;
+    }
+
+    .foundation-system-card {
+      position: relative;
+      background:
+        linear-gradient(rgba(183, 235, 43, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(183, 235, 43, 0.04) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 55% at 50% 88%, rgba(44, 230, 79, 0.20) 0%, transparent 72%),
+        #0E130F;
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 26px;
+      padding: 1.85rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* 3 Pods de Demanda no Topo (Google Search, Meta/Social, Instant Lead Pipeline) */
+    .demand-pods-row {
+      width: 100%;
+      max-width: 390px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .demand-pod {
+      background:
+        radial-gradient(88% 45% at 50% 108%, rgba(214, 255, 92, 0.88) 0%, rgba(183, 235, 43, 0.34) 44%, transparent 76%),
+        #080B09;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow:
+        inset 0 -10px 18px rgba(183, 235, 43, 0.68),
+        inset 0 -2px 5px rgba(244, 255, 191, 0.92),
+        0 14px 30px -6px rgba(132, 224, 24, 0.34);
+      transition: transform 0.28s var(--ease-entrada), box-shadow 0.28s ease;
+    }
+
+    .demand-pod:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 -12px 22px rgba(183, 235, 43, 0.82),
+        inset 0 -2px 6px #FFFFFF,
+        0 18px 36px -4px rgba(164, 240, 36, 0.48);
+    }
+
+    .demand-pod svg {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 8px rgba(183, 235, 43, 0.45));
+    }
+
+    /* Condutores verticais animados conectando Base -> Demanda */
+    .foundation-conduits {
+      width: 100%;
+      max-width: 390px;
+      height: 66px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Base Sólida da Fundação (Site + Footage Real) */
+    .foundation-base-frame {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 18px;
+      background: #121813;
+      border: 1.5px solid rgba(183, 235, 43, 0.48);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 32px rgba(183, 235, 43, 0.14);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .foundation-browser-bar {
+      height: 28px;
+      padding: 0 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .browser-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.20);
+    }
+    .browser-dots span:first-child { background: var(--accent-primary); }
+
+    .browser-bar-pill {
+      width: 110px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(183, 235, 43, 0.22);
+    }
+
+    .foundation-media-preview {
+      position: relative;
+      height: 152px;
+      overflow: hidden;
+    }
+
+    .foundation-media-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.84) contrast(1.08);
+    }
+
+    .foundation-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(12, 16, 13, 0.84);
+      border: 1.5px solid #B7EB2B;
+      box-shadow: 0 0 24px rgba(183, 235, 43, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .foundation-base-beam {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #2CE64F 0%, #B7EB2B 50%, #D6FF5C 100%);
+    }
+
+    .foundation-copy { display: flex; flex-direction: column; gap: 1.25rem; }
+    .foundation-copy p { font-size: 1.02rem; line-height: 1.66; color: var(--text-body); }
+    .foundation-copy p:last-child { color: var(--text-heading); }
+
+    /* ==========================================================================
+       SEÇÃO 8 — THE DIFFERENCE (#sec-difference)
+       ========================================================================== */
+    #sec-difference {
+      padding: clamp(5rem, 9vw, 8rem) 0;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+      margin-top: 2.5rem;
+    }
+
+    .diff-card {
+      border-radius: var(--radius-xl);
+      padding: clamp(1.85rem, 3.5vw, 2.6rem);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    #card-diff-freelance { background: rgba(16, 20, 17, 0.72); }
+
+    #card-diff-sharp {
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 0%, rgba(183, 235, 43, 0.16) 0%, transparent 65%),
+        var(--bg-surface-elevated);
+      border-color: rgba(183, 235, 43, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    .diff-card h3 { font-family: var(--font-syne); font-size: 1.5rem; font-weight: 700; }
+    #card-diff-freelance h3 { color: var(--text-muted); }
+    #card-diff-sharp h3 { color: var(--accent-primary); }
+
+    .diff-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.95rem; }
+    .diff-list li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.98rem; line-height: 1.5; }
+    #card-diff-freelance .diff-list li { color: var(--text-muted); }
+    #card-diff-sharp .diff-list li { color: var(--text-heading); }
+    .diff-icon { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+
+    /* ==========================================================================
+       SEÇÃO 9 — FAQ (#sec-faq)
+       ========================================================================== */
+    #sec-faq {
+      padding: clamp(5rem, 9vw, 8rem) 0;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .faq-left-sticky {
+      position: sticky;
+      top: 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Palco Mão Segurando Celular + Tela de Mensagens Vinculada ao Scroll */
+    .faq-phone-stage {
+      position: relative;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse 68% 64% at 62% 38%, rgba(145, 212, 130, 0.28) 0%, rgba(44, 230, 79, 0.10) 44%, rgba(8, 12, 9, 0.96) 80%),
+        #070A08;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 2rem 1.25rem 0;
+      min-height: 455px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+      isolation: isolate;
+    }
+
+    .faq-phone-backlight {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 26% 74%, rgba(183, 235, 43, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 78% 28%, rgba(44, 230, 79, 0.22) 0%, transparent 56%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .faq-hand-rig {
+      position: relative;
+      width: 280px;
+      height: 420px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    /* Silhueta da mão traseira segurando o aparelho (SVG retroiluminado) */
+    .faq-hand-back {
+      position: absolute;
+      inset: -14px -44px -18px -44px;
+      width: calc(100% + 88px);
+      height: calc(100% + 32px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Chassi do Smartphone */
+    .faq-phone-device {
+      position: relative;
+      z-index: 2;
+      width: 244px;
+      height: 406px;
+      border-radius: 38px 38px 26px 26px;
+      background: #0A0D0B;
+      border: 3px solid #1E2520;
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .faq-phone-screen {
+      flex: 1;
+      border-radius: 30px 30px 20px 20px;
+      background:
+        radial-gradient(ellipse 95% 45% at 50% 0%, rgba(183, 235, 43, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #1B271E 0%, #101712 52%, #0B0F0C 100%);
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .phone-island {
+      width: 66px;
+      height: 16px;
+      border-radius: 999px;
+      background: #060807;
+    }
+
+    /* Conversa com Balões Sequenciais Vinculados ao Scroll */
+    .phone-chat-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: 4px 0;
+    }
+
+    .phone-msg {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 90%;
+      will-change: transform, opacity;
+    }
+
+    .phone-msg-sent {
+      align-self: flex-end;
+      justify-content: flex-end;
+    }
+
+    .phone-msg-recv {
+      align-self: flex-start;
+    }
+
+    .phone-msg-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background:
+        radial-gradient(90% 50% at 50% 108%, rgba(214, 255, 92, 0.85) 0%, transparent 75%),
+        #0A0E0B;
+      border: 1px solid rgba(183, 235, 43, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-bubble {
+      padding: 8px 11px;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .phone-msg-sent .phone-bubble {
+      background: linear-gradient(145deg, #C7F73E 0%, #9AD917 100%);
+      color: #090D0A;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .phone-msg-recv .phone-bubble {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F2F6F3;
+      border-bottom-left-radius: 4px;
+    }
+
+    .phone-typing-dots {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-left: 28px;
+    }
+
+    .phone-typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      animation: typingPulse 1.2s ease-in-out infinite;
+    }
+    .phone-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .phone-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes typingPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2.5px); }
+    }
+
+    .phone-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 8px;
+    }
+
+    .phone-input-line {
+      height: 5px;
+      width: 62%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .phone-send-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #090D0A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    /* Polegar em primeiro plano tocando a borda do telefone */
+    .faq-hand-front {
+      position: absolute;
+      bottom: -8px;
+      left: -34px;
+      width: 145px;
+      height: 185px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color 0.24s ease, background-color 0.24s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(183, 235, 43, 0.35);
+      background: var(--bg-surface-elevated);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.3rem 1.45rem;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent-primary); transition: transform 0.28s var(--ease-entrada); }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); }
+    .faq-answer { padding: 0 1.45rem 1.35rem; color: var(--text-body); font-size: 0.96rem; line-height: 1.64; }
+
+    /* ==========================================================================
+       SEÇÃO 10 — FINAL CTA BANNER (PALCO EDITORIAL + MOCKUPS EM ENVELOPE 3D)
+       ========================================================================== */
+    #sec-cta-final { padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(5rem, 8vw, 7rem); }
+
+    .cta-banner-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 56% 42% at 50% 42%, rgba(183, 235, 43, 0.18) 0%, rgba(44, 230, 79, 0.05) 45%, transparent 74%),
+        linear-gradient(180deg, #151916 0%, #0E110F 62%, #0B0D0C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 30px;
+      padding: clamp(3.5rem, 6.5vw, 5.25rem) clamp(1.5rem, 4vw, 3rem) 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+    }
+
+    .cta-banner-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      pointer-events: none;
+    }
+
+    .cta-banner-content {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 680px;
+    }
+
+    .cta-banner-card .section-title {
+      font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+      line-height: 1.06;
+    }
+
+    .cta-banner-card p {
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      color: #B9C4BC;
+      max-width: 46ch;
+    }
+
+    /* Palco Inferior Inspirado na Referência: Showcase Central + 2 Mockups Inclinados + Envelope Costurado */
+    .cta-showcase-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: 310px;
+      margin-top: 3.25rem;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cta-stage-glow {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 460px;
+      height: 180px;
+      background: radial-gradient(ellipse 55% 65% at 50% 45%, rgba(183, 235, 43, 0.28) 0%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Mockups Mobile Laterais Inclinados */
+    .cta-side-phone {
+      position: absolute;
+      bottom: 12px;
+      width: 162px;
+      height: 256px;
+      border-radius: 22px;
+      background: #141915;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .cta-side-phone-left {
+      left: 2%;
+      transform: rotate(-11deg) translateY(20px);
+    }
+
+    .cta-side-phone-right {
+      right: 2%;
+      transform: rotate(11deg) translateY(20px);
+    }
+
+    .cta-side-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #0A0D0B;
+      position: relative;
+    }
+
+    .cta-side-phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) contrast(1.06);
+    }
+
+    /* Janela Central de Showcase (Site + Feed da Sharp) */
+    .cta-center-window {
+      position: relative;
+      z-index: 2;
+      width: min(640px, 86%);
+      height: 286px;
+      border-radius: 20px 20px 0 0;
+      background: #131814;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: none;
+      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.55), 0 0 36px rgba(183, 235, 43, 0.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .cta-window-top {
+      height: 36px;
+      padding: 0 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .cta-window-pill {
+      width: 140px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .cta-window-accent-pill {
+      width: 48px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+    }
+
+    .cta-window-grid {
+      flex: 1;
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .cta-window-shot {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #0B0E0C;
+      position: relative;
+    }
+
+    .cta-window-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(0.9);
+    }
+
+    .cta-window-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* Envelope Escuro Costurado em Primeiro Plano (Assinatura da Referência!) */
+    .cta-envelope-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      transform: translateX(-50%);
+      width: min(760px, 106%);
+      height: 175px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       FOOTER (#sec-footer)
+       ========================================================================== */
+    #sec-footer {
+      position: relative;
+      z-index: 2;
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-canvas-deep);
+    }
+
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .footer-link { color: var(--text-heading); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
+    .footer-link:hover { color: var(--accent-primary); }
+    .footer-copy { font-size: 0.85rem; color: var(--text-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-bg-video-wrap { transform: none !important; }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE COMPLETA (TABLET 1040px / 920px / MOBILE 768px / 600px)
+       ========================================================================== */
+    @media (max-width: 1040px) {
+      #card-cap-1, #card-cap-2, #card-cap-3, #card-cap-4 { grid-column: span 6; }
+      #sec-work .work-reel-card { flex: 0 0 calc((100% - 1.25rem) / 2); }
+      .process-ruler-ticks, .process-rail-track, .process-active-notch, .process-rail-spacer { display: none; }
+      .process-timeline-stage { padding: 1.5rem 1.35rem; }
+      .process-rows {
+        border-left: 2px solid rgba(183, 235, 43, 0.24);
+        padding-left: 1.15rem;
+      }
+      .process-row {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 0.75rem 1rem;
+        padding: 1.5rem 0.25rem;
+        align-items: start;
+      }
+      .process-row.is-active {
+        border-left: 2px solid var(--accent-primary);
+        margin-left: calc(-1.15rem - 2px);
+        padding-left: 1.4rem;
+      }
+      .process-num { text-align: left; padding-right: 0; font-size: 0.95rem; }
+      .process-num::after { display: none; }
+      .process-desc { grid-column: 2 / -1; }
+      .cta-side-phone { width: 136px; height: 224px; }
+    }
+
+    @media (max-width: 920px) {
+      .nav-menu, .header-actions .btn { display: none !important; }
+      .hamburger-btn { display: inline-flex; }
+      .site-header.is-scrolled .navbar-container {
+        width: calc(100% - 2rem) !important;
+        padding: 0.52rem 1.1rem !important;
+      }
+      .hero-bento-grid, .gap-grid, .foundation-grid, .diff-grid, .faq-layout {
+        grid-template-columns: 1fr;
+      }
+      #card-cap-1, #card-cap-2, #card-cap-3, #card-cap-4 { grid-column: span 12; }
+      #sec-hero { padding: 7.25rem 0 4rem; min-height: auto; }
+      .hero-arc-stage { margin-top: 3rem; padding-top: 1.25rem; }
+      .blueprint-rails { display: none; }
+      .gap-persona-stage { aspect-ratio: 4 / 3; }
+      .faq-left-sticky { position: static; }
+      .faq-phone-stage { min-height: 410px; }
+      .cta-side-phone { opacity: 0.55; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 1.15rem; }
+      .hero-title { font-size: clamp(2.15rem, 8.4vw, 3.1rem); }
+      .section-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+      .bento-svg-stage { height: 124px; }
+      .cap-card-copy { padding: 1.45rem 1.35rem 1rem; }
+      .cap-svg-stage { margin: 0 1rem 1rem; height: 192px; }
+      #sec-work .work-top-row { align-items: flex-start; gap: 1.1rem; }
+      #sec-work .work-reel-card { flex: 0 0 82%; min-width: 240px; }
+      .process-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.35rem 0.25rem; }
+      .process-desc { grid-column: 1 / -1; }
+      .proof-manifesto-card { padding: 2.5rem 1.25rem; border-radius: 22px; gap: 1.25rem; }
+      .proof-manifesto-text { font-size: clamp(1.42rem, 5.8vw, 2.05rem); line-height: 1.34; }
+      .palavra-imagem--capsula { width: 1.72em; height: 0.8em; }
+      .cta-banner-card { border-radius: 22px; padding: 2.75rem 1.25rem 0; }
+      .cta-side-phone { display: none; }
+      .cta-showcase-stage { height: 225px; margin-top: 2.25rem; }
+      .cta-center-window { width: 96%; height: 210px; }
+      .cta-window-grid { padding: 0.65rem; gap: 0.5rem; }
+      .cta-envelope-overlay { height: 112px; width: 108%; }
+      .faq-item summary { padding: 1.1rem 1.15rem; font-size: 0.98rem; }
+      .faq-answer { padding: 0 1.15rem 1.15rem; font-size: 0.92rem; }
+      .btn, .btn-primary, .btn-secondary {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0.82rem 0.9rem !important;
+        font-size: clamp(0.8rem, 3.5vw, 0.92rem) !important;
+        gap: 0.45rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+      }
+      .hero-cta-row { width: 100%; flex-direction: column; align-items: stretch; }
+    }
+
+    @media (max-width: 540px) {
+      .foundation-system-card { padding: 1.25rem 0.95rem 1rem; border-radius: 20px; }
+      .demand-pods-row { gap: 0.55rem; }
+      .demand-pod { height: 62px; border-radius: 12px; }
+      .demand-pod svg { width: 22px; height: 22px; }
+      .foundation-media-preview { height: 132px; }
+      .section-divider-blueprint svg { height: 24px; }
+      .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.9rem;
+      }
+      .proof-no-orphan { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="limeIconGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#EEFF72" />
+        <stop offset="48%" stop-color="#7EEB2B" />
+        <stop offset="86%" stop-color="#1FB846" />
+        <stop offset="100%" stop-color="#0D3B19" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- CURSOR 3D GLASS CUSTOMIZADO (ACID-LIME CRYSTAL POINTER) -->
+  <div id="sharp-cursor" class="sharp-cursor" aria-hidden="true">
+    <div class="sharp-cursor-inner">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+        <defs>
+          <linearGradient id="cursorGlassFace" x1="4" y1="3" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F2FFB8" stop-opacity="0.92" />
+            <stop offset="45%" stop-color="#B7EB2B" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#2CE64F" stop-opacity="0.34" />
+          </linearGradient>
+          <linearGradient id="cursorGlassDepth" x1="6" y1="6" x2="31" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#87C915" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#0D2914" stop-opacity="0.92" />
+          </linearGradient>
+          <linearGradient id="cursorGlassRim" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+            <stop offset="50%" stop-color="#D6FF5C" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#2CE64F" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+        <!-- Extrusão 3D traseira do ponteiro de vidro -->
+        <path d="M7.5 5.5 L28.5 16.5 L19.2 19.6 L24.6 29.2 L20.4 31.5 L15.0 21.8 L9.2 27.6 Z" fill="url(#cursorGlassDepth)" stroke="rgba(183,235,43,0.45)" stroke-width="1" stroke-linejoin="round" />
+        <!-- Face frontal translúcida de cristal -->
+        <path d="M4.5 3.5 L25.5 14.5 L16.2 17.6 L21.6 27.2 L17.4 29.5 L12.0 19.8 L6.2 25.6 Z" fill="url(#cursorGlassFace)" stroke="url(#cursorGlassRim)" stroke-width="1.35" stroke-linejoin="round" />
+        <!-- Reflexo especular interno -->
+        <path d="M6.8 6.4 L19.6 13.4 L13.4 15.5 L8.2 20.6 Z" fill="rgba(255,255,255,0.28)" />
+      </svg>
+    </div>
+  </div>
+  <div class="blueprint-rails" aria-hidden="true"></div>
+  <div class="progresso-leitura" data-progresso-leitura aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <header id="sec-header" class="site-header">
+    <div class="navbar-container">
+      <a href="#sec-hero" class="brand-link" aria-label="Sharp">
+        <img src="https://wearesharp.com.au/assets/branco_no_preto_sembg_logo.svg" alt="Sharp" class="brand-logo-img" />
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-menu">
+          <li><a href="#sec-work" class="nav-link">Work</a></li>
+          <li><a href="#sec-capabilities" class="nav-link">Services</a></li>
+          <li><a href="#sec-process" class="nav-link">Process</a></li>
+          <li><a href="#sec-difference" class="nav-link">Difference</a></li>
+          <li><a href="#sec-faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#sec-cta-final" class="btn btn-dark-pill" data-cta-link="PENDING">Book a Strategy Call</a>
+        <button type="button" id="btn-mobile-menu" class="hamburger-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <button type="button" id="btn-mobile-close" class="mobile-drawer-close" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+    <ul class="mobile-drawer-nav">
+      <li><a href="#sec-work" class="drawer-link">Work</a></li>
+      <li><a href="#sec-capabilities" class="drawer-link">Services</a></li>
+      <li><a href="#sec-process" class="drawer-link">Process</a></li>
+      <li><a href="#sec-difference" class="drawer-link">Difference</a></li>
+      <li><a href="#sec-faq" class="drawer-link">FAQ</a></li>
+    </ul>
+    <a href="#sec-cta-final" class="btn btn-primary drawer-link" data-cta-link="PENDING">Book a Strategy Call</a>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO — VÍDEO FULL-WIDTH NO FUNDO VINCULADO AO SCROLL + 2 CARDS SVG -->
+    <section id="sec-hero">
+      <div class="hero-bg-stage" aria-hidden="true">
+        <div id="hero-bg-video-wrap" class="hero-bg-video-wrap">
+          <video id="hero-scroll-video" src="https://wearesharp.com.au/assets/sharp_hero_mobile.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="hero-bg-scrim"></div>
+        <div class="hero-bg-blueprint-grid"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-center">
+          <p class="eyebrow-pill" data-primeira-tela style="--atraso: 40ms">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>For tradies in Australia</span>
+          </p>
+
+          <h1 class="hero-title titulo-palavras" aria-label="Your work is sharper than it looks online.">
+            <span class="palavra" aria-hidden="true"><span style="--i: 0">Your</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 1">work</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 2">is</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 3" class="syne-accent">sharper</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 4">than</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 5">it</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 6">looks</span></span>
+            <span class="palavra" aria-hidden="true"><span style="--i: 7" class="syne-accent">online.</span></span>
+          </h1>
+
+          <p class="hero-lead" data-primeira-tela style="--atraso: 260ms">We film your jobs on site, edit it, post it, and rebuild your website around it. You keep working.</p>
+
+          <div class="hero-cta-row" data-primeira-tela style="--atraso: 380ms">
+            <a href="#sec-cta-final" class="btn btn-primary" data-cta-link="PENDING">
+              <span>Book a Strategy Call</span>
+              <svg class="btn-spark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#sec-work" class="btn btn-secondary">See the Work</a>
+          </div>
+        </div>
+
+        <!-- ARCO LUMINOSO + 2 CARDS SVG SIMÉTRICOS SOBRE O VÍDEO FULL-WIDTH -->
+        <div id="hero-scroll-stage" class="hero-arc-stage" data-primeira-tela style="--atraso: 460ms; --entra-y: 16px; --entra-opacidade: 1">
+          <svg class="hero-horizon-arc" viewBox="0 0 1100 200" fill="none" aria-hidden="true" preserveAspectRatio="none">
+            <defs>
+              <radialGradient id="arcGlowGrad" cx="50%" cy="100%" r="54%" fx="50%" fy="92%">
+                <stop offset="0%" stop-color="#B7EB2B" stop-opacity="0.45" />
+                <stop offset="45%" stop-color="#2CE64F" stop-opacity="0.14" />
+                <stop offset="80%" stop-color="#B7EB2B" stop-opacity="0.02" />
+                <stop offset="100%" stop-color="#0C100D" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="arcRimStroke" x1="120" y1="180" x2="980" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B7EB2B" stop-opacity="0" />
+                <stop offset="28%" stop-color="#B7EB2B" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#E2FF8A" stop-opacity="0.95" />
+                <stop offset="72%" stop-color="#B7EB2B" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#B7EB2B" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="550" cy="195" rx="500" ry="155" fill="url(#arcGlowGrad)" />
+            <path d="M 80 194 Q 550 -10 1020 194" stroke="url(#arcRimStroke)" stroke-width="2.2" fill="none" />
+          </svg>
+
+          <div class="hero-bento-grid">
+            <!-- Esquerda: Curva Luminosa SVG Centralizada -->
+            <article id="card-hero-1" class="bento-glass-card">
+              <div class="bento-svg-stage" aria-hidden="true">
+                <svg viewBox="0 0 360 120" fill="none" preserveAspectRatio="xMidYMid meet" data-traco>
+                  <defs>
+                    <linearGradient id="heroCurveGrad" x1="30" y1="95" x2="330" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2CE64F" stop-opacity="0.25" />
+                      <stop offset="50%" stop-color="#B7EB2B" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#E4FF8F" stop-opacity="1" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="36" y1="98" x2="324" y2="98" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <line x1="180" y1="24" x2="180" y2="106" stroke="rgba(183,235,43,0.2)" stroke-width="1" stroke-dasharray="3 4" />
+                  <path d="M36 92 C86 90, 118 96, 146 84 C166 74, 170 28, 180 28 C190 28, 198 76, 234 88 C268 96, 296 86, 324 76" stroke="url(#heroCurveGrad)" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="180" cy="28" r="11" fill="rgba(183,235,43,0.28)" class="svg-node-ping" />
+                  <circle cx="180" cy="28" r="5" fill="#D6FF5C" />
+                </svg>
+              </div>
+              <div>
+                <p class="hero-bento-title">Stand out before you say a word.</p>
+                <p class="hero-bento-desc">By the time they call you, they have already seen the work.</p>
+              </div>
+            </article>
+
+            <!-- Direita: Equalizer Bars SVG Centralizadas -->
+            <article id="card-hero-2" class="bento-glass-card">
+              <div class="bento-svg-stage" aria-hidden="true">
+                <svg viewBox="0 0 360 120" fill="none" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <linearGradient id="eqBarGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D6FF5C" />
+                      <stop offset="60%" stop-color="#B7EB2B" />
+                      <stop offset="100%" stop-color="#2CE64F" stop-opacity="0.35" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="48" y1="98" x2="312" y2="98" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <rect class="svg-eq-bar" x="74" y="54" width="12" height="40" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="96" y="38" width="12" height="56" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="118" y="46" width="12" height="48" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="140" y="28" width="12" height="66" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="162" y="42" width="12" height="52" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="184" y="22" width="12" height="72" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="206" y="34" width="12" height="60" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="228" y="26" width="12" height="68" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="250" y="44" width="12" height="50" rx="6" fill="url(#eqBarGrad)" />
+                  <rect class="svg-eq-bar" x="272" y="34" width="12" height="60" rx="6" fill="url(#eqBarGrad)" />
+                </svg>
+              </div>
+              <div>
+                <p class="hero-bento-title">Filming for tradie businesses across Australia.</p>
+                <p class="hero-bento-desc">Serving plumbing, electrical, building, HVAC, roofing, carpentry, concreting and landscaping businesses.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 1 -->
+    <div id="div-hero-gap" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre>
+        <line x1="0" y1="18" x2="556" y2="18" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+        <line x1="644" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+        <path data-corre-linha d="M60 18 H544 M656 18 H1140" />
+        <path d="M120 12 V24 M240 14 V22 M360 12 V24 M480 14 V22 M720 14 V22 M840 12 V24 M960 14 V22 M1080 12 V24" stroke="rgba(183,235,43,0.32)" stroke-width="1" />
+        <polygon points="600,7 611,18 600,29 589,18" stroke="#B7EB2B" stroke-width="1.4" fill="rgba(183,235,43,0.14)" />
+        <circle cx="600" cy="18" r="3" fill="#D6FF5C" />
+      </svg>
+    </div>
+
+    <!-- THE GAP — ESCULTURA SVG CINÉTICA DA LOGO SHARP MONTADA NO SCROLL (ZERO CAPACETE) -->
+    <section id="sec-gap">
+      <div class="container">
+        <div class="gap-grid">
+          <div class="gap-copy">
+            <h2 class="section-title">Great tradies, <span class="syne-accent destaque-traco" data-destaque>invisible online.</span></h2>
+            <div class="gap-paragraphs">
+              <p>You do work people are proud to show off. Then someone looks you up and finds a website from 2014, a Facebook page last posted in March, and eleven photos taken on a phone in bad light.</p>
+              <p>That gap costs you jobs. Not because the work is worse, but because the person comparing three quotes has no way to tell.</p>
+              <p>We close the gap. We come to your site, film what you actually do, and turn it into a feed and a website that look like the work.</p>
+            </div>
+            <a href="#sec-cta-final" class="btn btn-primary" data-cta-link="PENDING">
+              <span>Book a Strategy Call</span>
+              <svg class="btn-spark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="card-gap-visual" class="gap-persona-stage">
+            <!-- Camada "Invisível Online" (desfocada e apagada) -->
+            <div class="gap-persona-layer gap-persona-dim" aria-hidden="true">
+              <img src="https://wearesharp.com.au/assets/sharp_im3.png" alt="" loading="lazy" />
+            </div>
+
+            <!-- Camada "Sharp" (nítida e vibrante, revelada pelo feixe laser no scroll) -->
+            <div id="gap-persona-sharp" class="gap-persona-layer gap-persona-sharp">
+              <img src="https://wearesharp.com.au/assets/sharp_im3.png" alt="Great tradies, invisible online." loading="lazy" />
+            </div>
+
+            <div class="gap-persona-vignette" aria-hidden="true"></div>
+
+            <!-- Feixe vertical laser vinculado ao scroll -->
+            <div id="gap-shutter-beam" class="gap-shutter-beam" aria-hidden="true">
+              <div class="gap-shutter-handle">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3L11 8L5 13L6.8 8Z" fill="#D6FF5C" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Mira de câmera cinematográfica + grade sutil -->
+            <svg class="gap-viewfinder-svg" viewBox="0 0 520 436" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path id="cad-corner-tl" d="M28 60V28H60" stroke="#B7EB2B" stroke-width="2.2" stroke-linecap="round" />
+              <path id="cad-corner-tr" d="M492 60V28H460" stroke="#B7EB2B" stroke-width="2.2" stroke-linecap="round" />
+              <path id="cad-corner-bl" d="M28 376V408H60" stroke="#B7EB2B" stroke-width="2.2" stroke-linecap="round" />
+              <path id="cad-corner-br" d="M492 376V408H460" stroke="#B7EB2B" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="468" cy="52" r="5" fill="#B7EB2B" class="svg-node-ping" />
+              <circle cx="468" cy="52" r="3.5" fill="#D6FF5C" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 2 -->
+    <div id="div-gap-cap" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre="volta">
+        <line x1="0" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+        <path data-corre-linha d="M0 18 H460 M740 18 H1200" />
+        <path d="M510 24 L522 12 M528 24 L540 12 M546 24 L558 12 M642 24 L654 12 M660 24 L672 12 M678 24 L690 12" stroke="rgba(183,235,43,0.45)" stroke-width="1.4" stroke-linecap="round" />
+        <rect x="588" y="12" width="24" height="12" rx="6" fill="rgba(183,235,43,0.16)" stroke="#B7EB2B" stroke-width="1.2" />
+        <circle cx="600" cy="18" r="2.5" fill="#D6FF5C" />
+      </svg>
+    </div>
+
+    <!-- CAPABILITIES — BENTO GRID 100% SVGS ANIMADOS E MATEMATICAMENTE ALINHADOS -->
+    <section id="sec-capabilities">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Capabilities</span>
+          </p>
+          <h2 class="section-title" data-revela>Four things. <span class="syne-accent">Every month.</span></h2>
+        </div>
+
+        <div class="capabilities-bento" data-levanta>
+          <!-- Card 1 (Acid-Lime + Cinema Aperture & Viewfinder SVG Simétrico 400x200) -->
+          <article id="card-cap-1" class="cap-card">
+            <div class="cap-card-copy">
+              <div class="cap-head-row"><p class="cap-label">On-site capture</p><span class="cap-squircle-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="14" height="12" rx="3" fill="url(#limeIconGrad)" /><path d="M17 10L21.5 7.5V16.5L17 14V10Z" fill="url(#limeIconGrad)" /></svg></span></div>
+              <h3>We come to your jobs.</h3>
+              <p class="cap-desc">A crew films the real work: the install, the fit-out, the before and after, your team. Not stock. Not stills off your phone.</p>
+            </div>
+            <div class="cap-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="capLensGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#B7EB2B" stop-opacity="0.38" />
+                    <stop offset="65%" stop-color="#2CE64F" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#0C100D" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="200" cy="100" r="90" fill="url(#capLensGlow)" />
+                <path d="M48 44V26H66M352 44V26H334M48 156V174H66M352 156V174H334" stroke="#B7EB2B" stroke-width="2" stroke-linecap="round" />
+                <circle cx="200" cy="100" r="64" stroke="rgba(183,235,43,0.48)" stroke-width="1.5" stroke-dasharray="10 8" class="svg-spin-slow" />
+                <circle cx="200" cy="100" r="44" fill="rgba(18,24,19,0.92)" stroke="#D6FF5C" stroke-width="1.8" />
+                <circle cx="200" cy="100" r="24" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" />
+                <circle cx="200" cy="100" r="12" fill="rgba(183,235,43,0.34)" class="svg-node-ping" />
+                <circle cx="200" cy="100" r="6.5" fill="#D6FF5C" />
+                <circle cx="78" cy="44" r="5" fill="#B7EB2B" class="svg-node-ping" />
+                <circle cx="78" cy="44" r="3.8" fill="#D6FF5C" />
+                <line x1="88" y1="100" x2="140" y2="100" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" />
+                <line x1="260" y1="100" x2="312" y2="100" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 2 (Obsidian + Multi-Track Timeline & Playhead SVG Simétrico 400x200) -->
+          <article id="card-cap-2" class="cap-card">
+            <div class="cap-card-copy">
+              <div class="cap-head-row"><p class="cap-label">Editing</p><span class="cap-squircle-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="4.5" rx="2" fill="url(#limeIconGrad)" /><rect x="6" y="11" width="14" height="4.5" rx="2" fill="url(#limeIconGrad)" /><rect x="3" y="17" width="11" height="3.5" rx="1.75" fill="url(#limeIconGrad)" /></svg></span></div>
+              <h3>Cut to be watched.</h3>
+              <p class="cap-desc">One shoot day becomes weeks of short-form content, built for how people actually scroll. Not a four-minute showreel nobody finishes.</p>
+            </div>
+            <div class="cap-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" preserveAspectRatio="xMidYMid meet">
+                <rect x="40" y="34" width="320" height="24" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" />
+                <rect x="46" y="39" width="92" height="14" rx="4" fill="#B7EB2B" fill-opacity="0.88" />
+                <rect x="146" y="39" width="74" height="14" rx="4" fill="#2CE64F" fill-opacity="0.58" />
+                <rect x="228" y="39" width="126" height="14" rx="4" fill="rgba(183,235,43,0.30)" stroke="#B7EB2B" stroke-width="1" />
+
+                <rect x="40" y="68" width="320" height="24" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" />
+                <rect x="76" y="73" width="118" height="14" rx="4" fill="rgba(255,255,255,0.18)" />
+                <rect x="202" y="73" width="112" height="14" rx="4" fill="#B7EB2B" fill-opacity="0.74" />
+
+                <g>
+                  <rect class="svg-eq-bar" x="54" y="132" width="10" height="38" rx="5" fill="#2CE64F" />
+                  <rect class="svg-eq-bar" x="74" y="118" width="10" height="52" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="94" y="126" width="10" height="44" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="114" y="110" width="10" height="60" rx="5" fill="#D6FF5C" />
+                  <rect class="svg-eq-bar" x="134" y="122" width="10" height="48" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="154" y="130" width="10" height="40" rx="5" fill="#2CE64F" />
+                  <rect class="svg-eq-bar" x="174" y="114" width="10" height="56" rx="5" fill="#D6FF5C" />
+                  <rect class="svg-eq-bar" x="194" y="120" width="10" height="50" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="214" y="112" width="10" height="58" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="234" y="128" width="10" height="42" rx="5" fill="#2CE64F" />
+                  <rect class="svg-eq-bar" x="254" y="116" width="10" height="54" rx="5" fill="#D6FF5C" />
+                  <rect class="svg-eq-bar" x="274" y="130" width="10" height="40" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="294" y="118" width="10" height="52" rx="5" fill="#B7EB2B" />
+                  <rect class="svg-eq-bar" x="314" y="126" width="10" height="44" rx="5" fill="#2CE64F" />
+                  <rect class="svg-eq-bar" x="334" y="134" width="10" height="36" rx="5" fill="#B7EB2B" />
+                </g>
+
+                <g class="svg-playhead">
+                  <line x1="66" y1="22" x2="66" y2="178" stroke="#D6FF5C" stroke-width="2" />
+                  <polygon points="59,18 73,18 66,28" fill="#D6FF5C" />
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 3 (Obsidian + Fluxo de Publicação 100% Simétrico e Alinhado) -->
+          <article id="card-cap-3" class="cap-card">
+            <div class="cap-card-copy">
+              <div class="cap-head-row"><p class="cap-label">We run it</p><span class="cap-squircle-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11.5L20.5 4L15.5 20.5L11.5 13.5L3.5 11.5Z" fill="url(#limeIconGrad)" /></svg></span></div>
+              <h3>More than once a week. Never filler.</h3>
+              <p class="cap-desc">We plan, caption, schedule and publish. Every post comes off a real job, because we don't invent content to fill a calendar.</p>
+            </div>
+            <div class="cap-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" preserveAspectRatio="xMidYMid meet" data-corre>
+                <line x1="50" y1="148" x2="350" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                <path data-corre-linha d="M50 148 C92 148, 108 106, 150 106 C192 106, 208 148, 250 148 C292 148, 308 106, 350 106" />
+
+                <circle cx="50" cy="148" r="6.5" fill="#121713" stroke="#B7EB2B" stroke-width="2" />
+                <circle cx="150" cy="106" r="13" fill="rgba(183,235,43,0.25)" class="svg-node-ping" />
+                <circle cx="150" cy="106" r="6.5" fill="#D6FF5C" />
+                <circle cx="250" cy="148" r="6.5" fill="#121713" stroke="#2CE64F" stroke-width="2" />
+                <circle cx="350" cy="106" r="6.5" fill="#B7EB2B" />
+
+                <g class="svg-float-layer">
+                  <rect x="64" y="28" width="112" height="52" rx="11" fill="rgba(20,28,22,0.94)" stroke="rgba(183,235,43,0.45)" stroke-width="1.3" />
+                  <circle cx="84" cy="46" r="5.5" fill="#B7EB2B" />
+                  <line x1="98" y1="46" x2="158" y2="46" stroke="rgba(255,255,255,0.58)" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="78" y1="64" x2="144" y2="64" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <g class="svg-float-layer-2">
+                  <rect x="224" y="28" width="112" height="52" rx="11" fill="rgba(44,230,79,0.16)" stroke="#B7EB2B" stroke-width="1.3" />
+                  <circle cx="244" cy="46" r="5.5" fill="#D6FF5C" />
+                  <line x1="258" y1="46" x2="318" y2="46" stroke="#F5F7F5" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="238" y1="64" x2="304" y2="64" stroke="rgba(255,255,255,0.36)" stroke-width="2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 4 (Obsidian + Mobile-First + Curva Luminosa Simétrica 400x200) -->
+          <article id="card-cap-4" class="cap-card">
+            <div class="cap-card-copy">
+              <div class="cap-head-row"><p class="cap-label">Your website</p><span class="cap-squircle-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3.5" stroke="url(#limeIconGrad)" stroke-width="2.2" /><path d="M3 9.5H21" stroke="url(#limeIconGrad)" stroke-width="2" /><rect x="6.5" y="12.5" width="11" height="4" rx="1.5" fill="url(#limeIconGrad)" /></svg></span></div>
+              <h3>A first impression that matches.</h3>
+              <p class="cap-desc">Fast, mobile-first, built around the footage, so what people find is the real thing.</p>
+            </div>
+            <div class="cap-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 400 200" fill="none" preserveAspectRatio="xMidYMid meet" data-traco>
+                <defs>
+                  <linearGradient id="webCurveGrad" x1="120" y1="164" x2="368" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2CE64F" stop-opacity="0.28" />
+                    <stop offset="50%" stop-color="#B7EB2B" />
+                    <stop offset="100%" stop-color="#E4FF8F" />
+                  </linearGradient>
+                  <linearGradient id="webAreaFill" x1="240" y1="42" x2="240" y2="176" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2CE64F" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#0C100D" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <line x1="148" y1="24" x2="148" y2="176" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+                <line x1="220" y1="24" x2="220" y2="176" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+                <line x1="292" y1="24" x2="292" y2="176" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+                <path d="M126 156 C168 152, 192 158, 224 128 C252 102, 268 48, 292 48 C312 48, 330 106, 368 88 L368 176 L126 176 Z" fill="url(#webAreaFill)" />
+                <path d="M126 156 C168 152, 192 158, 224 128 C252 102, 268 48, 292 48 C312 48, 330 106, 368 88" stroke="url(#webCurveGrad)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="292" cy="48" r="14" fill="rgba(183,235,43,0.34)" class="svg-node-ping" />
+                <circle cx="292" cy="48" r="6" fill="#E4FF8F" />
+                <g class="svg-float-layer">
+                  <rect x="42" y="34" width="68" height="128" rx="14" fill="rgba(14,19,15,0.94)" stroke="rgba(183,235,43,0.52)" stroke-width="1.5" />
+                  <rect x="65" y="43" width="22" height="3.5" rx="2" fill="rgba(255,255,255,0.28)" />
+                  <rect x="52" y="56" width="48" height="66" rx="8" fill="rgba(183,235,43,0.18)" stroke="rgba(183,235,43,0.42)" />
+                  <polygon points="71,81 84,89 71,97" fill="#D6FF5C" />
+                  <rect x="56" y="134" width="40" height="11" rx="5.5" fill="#B7EB2B" />
+                </g>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 3 -->
+    <div id="div-cap-work" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre>
+        <line x1="0" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+        <path data-corre-linha d="M40 18 H540 M660 18 H1160" />
+        <path d="M586 11 L600 25 L614 11" stroke="#B7EB2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="560" cy="18" r="3" fill="rgba(183,235,43,0.55)" />
+        <circle cx="640" cy="18" r="3" fill="rgba(183,235,43,0.55)" />
+      </svg>
+    </div>
+
+    <!-- THE WORK — CARROSSEL VERTICAL 9:16 COM OS 6 VÍDEOS ORIGINAIS -->
+    <section id="sec-work">
+      <div class="container">
+        <div class="work-top-row">
+          <div class="section-header-left">
+            <p class="eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>The work</span>
+            </p>
+            <h2 class="section-title" data-revela>See it, <span class="syne-accent">then decide.</span></h2>
+            <p class="work-subtitle">Real jobs. Real crews. Filmed, cut and published by our team.</p>
+          </div>
+
+          <div class="work-controls">
+            <p id="work-counter" class="work-counter">01 / 06</p>
+            <button type="button" id="work-prev" class="work-nav-btn" aria-label="Previous">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M11 4.5L6.5 9L11 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" id="work-next" class="work-nav-btn" aria-label="Next">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M7 4.5L11.5 9L7 13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="work-carousel" class="work-carousel-viewport">
+          <ul id="work-carousel-track" class="work-carousel-track">
+            <li id="work-item-1" class="work-reel-card is-active" data-slide="0" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w1.webm" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w3.webp" alt="BSS · On site" loading="lazy" /></span>
+                <span>BSS &middot; On site</span>
+              </div>
+            </li>
+
+            <li id="work-item-2" class="work-reel-card" data-slide="1" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w2.webm" poster="https://wearesharp.com.au/assets/work/w2.webp" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w2.webp" alt="Alchemy · Interior spray" loading="lazy" /></span>
+                <span>Alchemy &middot; Interior spray</span>
+              </div>
+            </li>
+
+            <li id="work-item-3" class="work-reel-card" data-slide="2" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w3.webm" poster="https://wearesharp.com.au/assets/work/w3.webp" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w3.webp" alt="BSS · The finished floor" loading="lazy" /></span>
+                <span>BSS &middot; The finished floor</span>
+              </div>
+            </li>
+
+            <li id="work-item-4" class="work-reel-card" data-slide="3" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w4.webm" poster="https://wearesharp.com.au/assets/work/w4.webp" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w4.webp" alt="Alchemy · Walkthrough" loading="lazy" /></span>
+                <span>Alchemy &middot; Walkthrough</span>
+              </div>
+            </li>
+
+            <li id="work-item-5" class="work-reel-card" data-slide="4" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w5.webm" poster="https://wearesharp.com.au/assets/work/w5.webp" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w5.webp" alt="Alchemy · The finish" loading="lazy" /></span>
+                <span>Alchemy &middot; The finish</span>
+              </div>
+            </li>
+
+            <li id="work-item-6" class="work-reel-card" data-slide="5" tabindex="0">
+              <div class="work-reel-frame">
+                <video src="https://wearesharp.com.au/assets/work/w6.webm" poster="https://wearesharp.com.au/assets/work/w6.webp" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="work-reel-caption">
+                <span class="work-thumb"><img src="https://wearesharp.com.au/assets/work/w6.webp" alt="Legacy Paint · Testimonial" loading="lazy" /></span>
+                <span>Legacy Paint &middot; Testimonial</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <p class="work-footnote">We also film for hospitality, auto and clinics.</p>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 4 -->
+    <div id="div-work-process" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre="volta">
+        <line x1="0" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+        <path data-corre-linha d="M60 18 H555 M645 18 H1140" />
+        <path d="M180 12 V24 M360 12 V24 M840 12 V24 M1020 12 V24" stroke="rgba(183,235,43,0.32)" stroke-width="1" />
+        <polygon points="600,7 611,18 600,29 589,18" stroke="#B7EB2B" stroke-width="1.4" fill="rgba(183,235,43,0.14)" />
+        <circle cx="600" cy="18" r="3" fill="#D6FF5C" />
+      </svg>
+    </div>
+
+    <!-- THE PROCESS (LISTA EDITORIAL NUMERADA) -->
+    <section id="sec-process">
+      <div class="container">
+        <div class="process-header-row">
+          <div class="section-header-left">
+            <p class="eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>The process</span>
+            </p>
+            <h2 class="section-title" data-revela>You give us a day. <span class="syne-accent">We do the rest.</span></h2>
+          </div>
+          <a href="#sec-cta-final" class="btn btn-primary" data-cta-link="PENDING">
+            <span>Book a Strategy Call</span>
+            <svg class="btn-spark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+
+        <div id="process-timeline-stage" class="process-timeline-stage">
+          <div class="process-ruler-ticks" aria-hidden="true"></div>
+          <div class="process-rail-track" aria-hidden="true">
+            <div id="process-rail-progress" class="process-rail-progress"></div>
+          </div>
+
+          <!-- Curva Luminosa + Emblema Circular Duplo Chevron que desliza pela linha do tempo -->
+          <div id="process-active-notch" class="process-active-notch" aria-hidden="true">
+            <svg class="process-notch-curve" viewBox="0 0 26 120" fill="none">
+              <defs>
+                <linearGradient id="notchGlowGrad" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B7EB2B" stop-opacity="0" />
+                  <stop offset="30%" stop-color="#B7EB2B" stop-opacity="0.9" />
+                  <stop offset="50%" stop-color="#E4FF8F" stop-opacity="1" />
+                  <stop offset="70%" stop-color="#2CE64F" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#2CE64F" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M19 0 V24 C19 42, 4 44, 4 60 C4 76, 19 78, 19 96 V120" stroke="url(#notchGlowGrad)" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <div class="process-notch-badge">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 9.5L8 5.5L12 9.5" stroke="#D6FF5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 13L8 9L12 13" stroke="rgba(183,235,43,0.45)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <ol id="process-steps-list" class="process-rows" data-cascata>
+            <li id="step-process-01" class="process-row is-active" data-step-index="0">
+              <span class="process-num">01</span>
+              <span class="process-rail-spacer" aria-hidden="true"></span>
+              <strong class="process-title">Book a Call</strong>
+              <span class="process-desc">We look at your site, your socials, your trade, and the kind of jobs you want more of.</span>
+            </li>
+            <li id="step-process-02" class="process-row" data-step-index="1">
+              <span class="process-num">02</span>
+              <span class="process-rail-spacer" aria-hidden="true"></span>
+              <strong class="process-title">We Build the Base</strong>
+              <span class="process-desc">Website built or rebuilt, profiles cleaned up, the look locked in before a single camera comes out.</span>
+            </li>
+            <li id="step-process-03" class="process-row" data-step-index="2">
+              <span class="process-num">03</span>
+              <span class="process-rail-spacer" aria-hidden="true"></span>
+              <strong class="process-title">Shoot Day</strong>
+              <span class="process-desc">Our crew meets you on a job. You work, we film, no scripts to memorise. Usually once a month, and again for the finish when a job is worth following.</span>
+            </li>
+            <li id="step-process-04" class="process-row" data-step-index="3">
+              <span class="process-num">04</span>
+              <span class="process-rail-spacer" aria-hidden="true"></span>
+              <strong class="process-title">We Cut and Publish</strong>
+              <span class="process-desc">Editing, captions, scheduling, posting. Approve it if you want to, or leave it to us.</span>
+            </li>
+            <li id="step-process-05" class="process-row" data-step-index="4">
+              <span class="process-num">05</span>
+              <span class="process-rail-spacer" aria-hidden="true"></span>
+              <strong class="process-title">Every Month, Again</strong>
+              <span class="process-desc">New shoot, new content, website kept current. Month to month, with nothing to lock you in.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF MANIFESTO — IMAGENS ENTRE AS PALAVRAS DO TÍTULO (GSAP + SPLITTEXT) -->
+    <section id="sec-proof">
+      <div class="container">
+        <div id="card-proof-banner" class="proof-manifesto-card">
+          <h2 class="proof-manifesto-title">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Not our <span class="syne-accent">first job.</span></span>
+          </h2>
+
+          <p class="proof-manifesto-text" data-imagens-no-titulo>Painters, <span class="palavra-imagem palavra-imagem--capsula" data-palavra-imagem aria-hidden="true"><img src="https://wearesharp.com.au/assets/work/w2.webp" alt="" width="240" height="104" loading="lazy" /></span> concreters, builders, <span class="palavra-imagem palavra-imagem--capsula" data-palavra-imagem aria-hidden="true"><img src="https://wearesharp.com.au/assets/sharp_img4.png" alt="" width="240" height="104" loading="lazy" /></span> sparkies <span class="palavra-imagem palavra-imagem--icone" data-palavra-imagem aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /></svg></span> and mechanics, <span class="palavra-imagem palavra-imagem--capsula palavra-imagem--sem-celular" data-palavra-imagem aria-hidden="true"><img src="https://wearesharp.com.au/assets/work/w5.webp" alt="" width="240" height="104" loading="lazy" /></span> from the <span class="proof-no-orphan">capitals <span class="palavra-imagem palavra-imagem--icone" data-palavra-imagem aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 18.5 15.2 18.5 10C18.5 6.4 15.6 3.5 12 3.5C8.4 3.5 5.5 6.4 5.5 10C5.5 15.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.9" /><circle cx="12" cy="10" r="2.5" fill="currentColor" /></svg></span> out.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDATION FIRST -->
+    <section id="sec-foundation">
+      <div class="container">
+        <div class="foundation-grid">
+          <div id="card-foundation-visual" class="foundation-system-card" aria-hidden="true">
+            <!-- Topo: 3 Canais de Demanda (Google Search, Meta/Social, Instant Lead Pipeline) -->
+            <div id="demand-pods-row" class="demand-pods-row">
+              <div class="demand-pod">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="6.5" stroke="url(#limeIconGrad)" stroke-width="2.4" />
+                  <path d="M16 16L20.5 20.5" stroke="url(#limeIconGrad)" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="demand-pod">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 17L9.5 11.5L13.5 15.5L20 7.5" stroke="url(#limeIconGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M15.5 7.5H20V12" stroke="url(#limeIconGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="demand-pod">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2.5L5.5 13H12L11 21.5L18.5 11H12L13 2.5Z" fill="url(#limeIconGrad)" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Condutores animados levando a Fundação para os Canais de Demanda -->
+            <svg class="foundation-conduits" viewBox="0 0 390 66" fill="none" data-corre="volta">
+              <path data-corre-linha d="M62 66 V22 C62 12, 70 8, 82 8" />
+              <path data-corre-linha d="M195 66 V4" />
+              <path data-corre-linha d="M328 66 V22 C328 12, 320 8, 308 8" />
+              <circle cx="62" cy="62" r="4" fill="#B7EB2B" />
+              <circle cx="195" cy="62" r="4.5" fill="#D6FF5C" />
+              <circle cx="328" cy="62" r="4" fill="#B7EB2B" />
+            </svg>
+
+            <!-- Base Sólida: Website + Conteúdo Real (Foundation First) -->
+            <div id="foundation-base-frame" class="foundation-base-frame">
+              <div class="foundation-browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-bar-pill"></div>
+              </div>
+              <div class="foundation-media-preview">
+                <img src="https://wearesharp.com.au/assets/work/w4.webp" alt="" loading="lazy" />
+                <div class="foundation-play-badge">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M5.5 3.5L12.5 8L5.5 12.5V3.5Z" fill="#D6FF5C" />
+                  </svg>
+                </div>
+              </div>
+              <div class="foundation-base-beam"></div>
+            </div>
+          </div>
+
+          <div class="foundation-copy">
+            <h2 class="section-title" data-revela>Foundation first. <span class="syne-accent">Demand after.</span></h2>
+            <p>Ads amplify whatever you already are. Point a budget at a weak website and you pay to send more people to the same weak impression.</p>
+            <p>Once the foundation is right, the rest is worth doing: Google and Meta campaigns, instant lead follow-up, a pipeline that doesn't drop enquiries. We do that too, when you're ready. Not before.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 5 -->
+    <div id="div-found-diff" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre>
+        <line x1="0" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+        <path data-corre-linha d="M0 18 H480 M720 18 H1200" />
+        <path d="M510 24 L522 12 M528 24 L540 12 M660 24 L672 12 M678 24 L690 12" stroke="rgba(183,235,43,0.42)" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="600" cy="18" r="5" stroke="#B7EB2B" stroke-width="1.5" fill="rgba(183,235,43,0.2)" />
+      </svg>
+    </div>
+
+    <!-- THE DIFFERENCE -->
+    <section id="sec-difference">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title" data-revela>Not a videographer. <span class="syne-accent">Not an agency.</span></h2>
+        </div>
+
+        <div class="diff-grid" data-cascata>
+          <article id="card-diff-freelance" class="diff-card">
+            <h3>A freelance videographer</h3>
+            <ul class="diff-list">
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 10H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>One shoot, one invoice, then gone</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 10H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>Hands you the files and leaves the posting to you</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 10H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>A cinematic edit that does not fit a feed</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 10H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>Knows cameras, not trades</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 10H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>One city, one person, one calendar</span>
+              </li>
+            </ul>
+          </article>
+
+          <article id="card-diff-sharp" class="diff-card">
+            <h3>Sharp</h3>
+            <ul class="diff-list">
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="#B7EB2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>A crew on your jobs every month</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="#B7EB2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>We post it, you never touch it</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="#B7EB2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Cut for how people actually scroll</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="#B7EB2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>We have filmed painters, concreters, builders and sparkies</span>
+              </li>
+              <li>
+                <svg class="diff-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="#B7EB2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Crews in the capitals, and we travel for the rest</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DE SEÇÃO ARQUITETÔNICO 6 -->
+    <div id="div-diff-faq" class="section-divider-blueprint" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" fill="none" preserveAspectRatio="none" data-corre="volta">
+        <line x1="0" y1="18" x2="1200" y2="18" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+        <path data-corre-linha d="M60 18 H555 M645 18 H1140" />
+        <polygon points="600,7 611,18 600,29 589,18" stroke="#B7EB2B" stroke-width="1.4" fill="rgba(183,235,43,0.14)" />
+        <circle cx="600" cy="18" r="3" fill="#D6FF5C" />
+      </svg>
+    </div>
+
+    <!-- FAQ -->
+    <section id="sec-faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-left-sticky">
+            <h2 class="section-title" data-revela>The questions tradies <span class="syne-accent">actually ask.</span></h2>
+
+            <!-- Simulação de Contato: Mão Retroiluminada Segurando Celular com Mensagens no Scroll -->
+            <div id="faq-phone-stage" class="faq-phone-stage" aria-hidden="true">
+              <div class="faq-phone-backlight"></div>
+              <div id="faq-hand-rig" class="faq-hand-rig">
+                <!-- Silhueta da mão traseira segurando as laterais do telefone -->
+                <svg class="faq-hand-back" viewBox="0 0 368 452" fill="none">
+                  <path d="M46 154 C20 156, 12 184, 34 198 L68 206 L68 156 Z" fill="#060807" />
+                  <path d="M36 212 C12 216, 8 246, 32 258 L68 264 L68 214 Z" fill="#060807" />
+                  <path d="M42 272 C20 278, 18 308, 42 318 L68 320 L68 272 Z" fill="#060807" />
+                  <path d="M300 184 C328 176, 346 208, 336 254 C326 306, 338 380, 360 452 L288 452 L288 210 Z" fill="#060807" />
+                </svg>
+
+                <!-- Smartphone com Conversa Real (100% Copy Sagrada) -->
+                <div class="faq-phone-device">
+                  <div class="faq-phone-screen">
+                    <div class="phone-status-bar">
+                      <div class="phone-island"></div>
+                    </div>
+
+                    <div id="faq-chat-thread" class="phone-chat-thread">
+                      <div class="phone-msg phone-msg-sent" data-chat-step="1">
+                        <div class="phone-bubble">Who owns the footage?</div>
+                      </div>
+
+                      <div class="phone-msg phone-msg-recv" data-chat-step="2">
+                        <span class="phone-msg-avatar">
+                          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 2.5L13 8L4 13.5L6.5 8Z" fill="#D6FF5C" />
+                          </svg>
+                        </span>
+                        <div class="phone-bubble">You do. All of it, raw and edited, for as long as you want it.</div>
+                      </div>
+
+                      <div class="phone-msg phone-msg-sent" data-chat-step="3">
+                        <div class="phone-bubble">Am I locked in?</div>
+                      </div>
+
+                      <div class="phone-msg phone-msg-recv" data-chat-step="4">
+                        <span class="phone-msg-avatar">
+                          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 2.5L13 8L4 13.5L6.5 8Z" fill="#D6FF5C" />
+                          </svg>
+                        </span>
+                        <div class="phone-bubble">No. Month to month, because the work should earn the next month on its own.</div>
+                      </div>
+
+                      <div class="phone-typing-dots" data-chat-step="5">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </div>
+
+                    <div class="phone-bottom-bar">
+                      <div class="phone-input-line"></div>
+                      <span class="phone-send-dot">
+                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                          <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Silhueta do dedo indicador / polegar em primeiro plano tocando a borda -->
+                <svg class="faq-hand-front" viewBox="0 0 145 185" fill="none">
+                  <path d="M0 185 L22 118 C36 80, 68 38, 92 26 C108 18, 122 30, 114 48 C102 74, 82 114, 72 156 L66 185 Z" fill="#050706" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="faq-accordion" class="faq-list" data-cascata>
+            <details id="faq-item-1" class="faq-item" open>
+              <summary>
+                <span>Do I have to be on camera?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">No. The work is the star. If you want to be in it we will make it easy, but plenty of our best content has nobody talking at all.</p>
+            </details>
+
+            <details id="faq-item-2" class="faq-item">
+              <summary>
+                <span>How long does the shoot take?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">A few hours on a normal work day. We fit around the job, not the other way round, and we bring our own gear and power.</p>
+            </details>
+
+            <details id="faq-item-3" class="faq-item">
+              <summary>
+                <span>What if my jobs do not look photogenic?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">That is the part we are good at. A rough site, bad light and a tight space is normal. It is what we film.</p>
+            </details>
+
+            <details id="faq-item-4" class="faq-item">
+              <summary>
+                <span>How often do you post?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">More than once a week. We do not commit to a fixed number, because the moment you do you start posting filler to hit it. Everything we publish comes off a real job.</p>
+            </details>
+
+            <details id="faq-item-5" class="faq-item">
+              <summary>
+                <span>Who owns the footage?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">You do. All of it, raw and edited, for as long as you want it.</p>
+            </details>
+
+            <details id="faq-item-6" class="faq-item">
+              <summary>
+                <span>Do you work outside the major cities?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">We have crews in the capitals and we travel for everything else. Tell us where the job is and we will tell you how it works.</p>
+            </details>
+
+            <details id="faq-item-7" class="faq-item">
+              <summary>
+                <span>Am I locked in?</span>
+                <svg class="faq-plus" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </summary>
+              <p class="faq-answer">No. Month to month, because the work should earn the next month on its own.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER (PALCO EDITORIAL + MOCKUPS EM ENVELOPE 3D) -->
+    <section id="sec-cta-final">
+      <div class="container">
+        <div id="card-cta-banner" class="cta-banner-card">
+          <div class="cta-banner-content">
+            <h2 class="section-title" data-revela>Let people <span class="syne-accent">see the work.</span></h2>
+            <p>Book a call and we will go through your website and your socials with you.</p>
+            <a href="#sec-cta-final" class="btn btn-primary" data-cta-link="PENDING">
+              <span>Speak with a Trade Specialist</span>
+              <svg class="btn-spark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Palco Showcase + Mockups Laterais + Envelope Costurado em Primeiro Plano -->
+          <div id="cta-showcase-stage" class="cta-showcase-stage" aria-hidden="true">
+            <div class="cta-stage-glow"></div>
+
+            <!-- Mobile Esquerdo Inclinado -->
+            <div id="cta-phone-left" class="cta-side-phone cta-side-phone-left">
+              <div class="cta-side-phone-screen">
+                <img src="https://wearesharp.com.au/assets/work/w6.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+
+            <!-- Mobile Direito Inclinado -->
+            <div id="cta-phone-right" class="cta-side-phone cta-side-phone-right">
+              <div class="cta-side-phone-screen">
+                <img src="https://wearesharp.com.au/assets/work/w4.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+
+            <!-- Janela Central de Showcase -->
+            <div id="cta-center-window" class="cta-center-window">
+              <div class="cta-window-top">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="cta-window-pill"></div>
+                <div class="cta-window-accent-pill"></div>
+              </div>
+              <div class="cta-window-grid">
+                <div class="cta-window-shot">
+                  <img src="https://wearesharp.com.au/assets/sharp_im3.png" alt="" loading="lazy" />
+                </div>
+                <div class="cta-window-stack">
+                  <div class="cta-window-shot">
+                    <img src="https://wearesharp.com.au/assets/work/w2.webp" alt="" loading="lazy" />
+                  </div>
+                  <div class="cta-window-shot">
+                    <img src="https://wearesharp.com.au/assets/work/w3.webp" alt="" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Envelope Escuro Costurado em Primeiro Plano (SVG nítido) -->
+            <svg class="cta-envelope-overlay" viewBox="0 0 760 175" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="envFill" x1="380" y1="10" x2="380" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#191E1A" />
+                  <stop offset="100%" stop-color="#0B0E0C" />
+                </linearGradient>
+              </defs>
+              <!-- Aba traseira esquerda/direita -->
+              <path d="M0 44 L235 162 L380 86 L525 162 L760 44 L760 175 L0 175 Z" fill="url(#envFill)" />
+              <path d="M0 44 L235 162 L380 86 L525 162 L760 44" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+              <!-- Costura tracejada sutil estilo editorial -->
+              <path d="M12 58 L235 170 L380 96 L525 170 L748 58" stroke="rgba(183,235,43,0.28)" stroke-width="1.2" stroke-dasharray="6 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (REVELADO POR BAIXO DA PÁGINA) -->
+  <footer id="sec-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#sec-hero" class="brand-link" aria-label="Sharp">
+          <img src="https://wearesharp.com.au/assets/branco_no_preto_sembg_logo.svg" alt="Sharp" class="brand-logo-img" />
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+
+        <p class="footer-copy">&copy; 2026 SHARP Marketing Group Pty Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLOT:FOOTER_CUSTOM -->
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.documentElement.classList.add('js');
+      var lenisInstance = null;
+
+      // 1. Navbar Scroll Capsule State (Dirty-Checked)
+      var header = document.getElementById('sec-header');
+      var isHeaderScrolled = false;
+      function updateHeader(scrollY) {
+        if (!header) return;
+        var y = typeof scrollY === 'number' ? scrollY : window.scrollY;
+        var nextState = y > 40;
+        if (nextState !== isHeaderScrolled) {
+          isHeaderScrolled = nextState;
+          header.classList.toggle('is-scrolled', nextState);
+        }
+      }
+      window.addEventListener('scroll', function () { updateHeader(window.scrollY); }, { passive: true });
+      updateHeader(window.scrollY);
+
+      // 2. Mobile Drawer
+      var menuBtn = document.getElementById('btn-mobile-menu');
+      var closeBtn = document.getElementById('btn-mobile-close');
+      var drawer = document.getElementById('mobile-drawer');
+      var drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function setDrawerOpen(open) {
+        if (!drawer || !menuBtn) return;
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (lenisInstance) {
+          if (open) { lenisInstance.stop(); } else { lenisInstance.start(); }
+        }
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', function () { setDrawerOpen(!(drawer && drawer.classList.contains('is-open'))); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawerOpen(false); });
+      drawerLinks.forEach(function (link) { link.addEventListener('click', function () { setDrawerOpen(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawerOpen(false); });
+
+      // 3. Work Vertical 9:16 Video Carousel (6 vídeos originais em proporção vertical)
+      (function () {
+        var track = document.getElementById('work-carousel-track');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#work-carousel-track .work-reel-card'));
+        var counter = document.getElementById('work-counter');
+        var prevBtn = document.getElementById('work-prev');
+        var nextBtn = document.getElementById('work-next');
+        var section = document.getElementById('sec-work');
+        if (!track || !cards.length) return;
+
+        var current = 0;
+        var total = cards.length;
+        var sectionVisible = false;
+
+        function getVisibleCount() {
+          if (window.innerWidth <= 768) return 1;
+          if (window.innerWidth <= 1040) return 2;
+          return 3;
+        }
+
+        function syncWorkVideos() {
+          cards.forEach(function (card, idx) {
+            var vid = card.querySelector('video');
+            if (!vid) return;
+            if (idx === current && sectionVisible) {
+              var p = vid.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            } else {
+              vid.pause();
+            }
+          });
+        }
+
+        function updatePosition() {
+          var visible = getVisibleCount();
+          var maxOffset = Math.max(0, total - visible);
+          var offsetIndex = Math.min(current, maxOffset);
+          var cardWidth = cards[0].getBoundingClientRect().width;
+          var gap = parseFloat(getComputedStyle(track).gap) || 20;
+          var shift = offsetIndex * (cardWidth + gap);
+          track.style.transform = 'translate3d(' + (-shift) + 'px, 0, 0)';
+        }
+
+        function goToSlide(index) {
+          current = (index + total) % total;
+          cards.forEach(function (c, idx) { c.classList.toggle('is-active', idx === current); });
+          if (counter) {
+            counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+          }
+          updatePosition();
+          syncWorkVideos();
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(current + 1); });
+
+        cards.forEach(function (card, idx) {
+          card.addEventListener('click', function () { goToSlide(idx); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goToSlide(idx);
+            }
+          });
+        });
+
+        var touchStartX = 0;
+        track.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        track.addEventListener('touchend', function (e) {
+          var diff = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(diff) > 45) goToSlide(diff < 0 ? current + 1 : current - 1);
+        }, { passive: true });
+
+        window.addEventListener('resize', updatePosition, { passive: true });
+
+        if ('IntersectionObserver' in window && section) {
+          var workObserver = new IntersectionObserver(function (entries) {
+            sectionVisible = entries[0].isIntersecting;
+            syncWorkVideos();
+          }, { rootMargin: '120px 0px' });
+          workObserver.observe(section);
+        } else {
+          sectionVisible = true;
+          syncWorkVideos();
+        }
+      })();
+
+      // 4. Pausar vídeo do Hero fora da tela
+      try {
+        if ('IntersectionObserver' in window) {
+          var heroVideos = document.querySelectorAll('#sec-hero video');
+          var heroObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var p = entry.target.play();
+                if (p && typeof p.catch === 'function') p.catch(function () {});
+              } else {
+                entry.target.pause();
+              }
+            });
+          }, { rootMargin: '120px 0px' });
+          heroVideos.forEach(function (v) { heroObs.observe(v); });
+        }
+      } catch (err) {}
+
+            // 4B. Cursor 3D Glass Customizado (Desktop fine pointer, 120fps GPU translate3d)
+      (function () {
+        var cursorEl = document.getElementById('sharp-cursor');
+        var isFine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!cursorEl || !isFine || reduced) return;
+
+        document.documentElement.classList.add('has-custom-cursor');
+        var targetX = -100, targetY = -100, currX = -100, currY = -100;
+        var rafId = 0, visible = false;
+
+        function tickCursor() {
+          currX += (targetX - currX) * 0.34;
+          currY += (targetY - currY) * 0.34;
+          cursorEl.style.transform = 'translate3d(' + currX.toFixed(1) + 'px, ' + currY.toFixed(1) + 'px, 0)';
+          if (Math.abs(targetX - currX) > 0.2 || Math.abs(targetY - currY) > 0.2) {
+            rafId = requestAnimationFrame(tickCursor);
+          } else {
+            rafId = 0;
+          }
+        }
+
+        window.addEventListener('pointermove', function (e) {
+          targetX = e.clientX - 4;
+          targetY = e.clientY - 3;
+          if (!visible) {
+            visible = true;
+            currX = targetX;
+            currY = targetY;
+            cursorEl.classList.add('is-visible');
+          }
+          if (!rafId) rafId = requestAnimationFrame(tickCursor);
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+          visible = false;
+          cursorEl.classList.remove('is-visible');
+        });
+        document.addEventListener('pointerdown', function () { cursorEl.classList.add('is-pressed'); });
+        document.addEventListener('pointerup', function () { cursorEl.classList.remove('is-pressed'); });
+
+        var hoverSelector = 'a, button, summary, .work-reel-card, .process-row, .cap-card';
+        document.addEventListener('pointerover', function (e) {
+          if (e.target && e.target.closest && e.target.closest(hoverSelector)) {
+            cursorEl.classList.add('is-hovering');
+          }
+        });
+        document.addEventListener('pointerout', function (e) {
+          if (e.target && e.target.closest && e.target.closest(hoverSelector)) {
+            cursorEl.classList.remove('is-hovering');
+          }
+        });
+      })();
+
+      // 4C. Timeline Interativa em #sec-process (Hover + Scroll sincronizado com a Curva Luminosa)
+      (function () {
+        var stage = document.getElementById('process-timeline-stage');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#process-steps-list .process-row'));
+        var notch = document.getElementById('process-active-notch');
+        var progressBar = document.getElementById('process-rail-progress');
+        if (!stage || !rows.length) return;
+
+        function setActiveStep(idx) {
+          rows.forEach(function (r, i) { r.classList.toggle('is-active', i === idx); });
+          var activeRow = rows[idx];
+          if (!activeRow) return;
+          var stageRect = stage.getBoundingClientRect();
+          var rowRect = activeRow.getBoundingClientRect();
+          var centerY = (rowRect.top - stageRect.top) + (rowRect.height / 2);
+          if (notch) {
+            notch.style.top = centerY.toFixed(1) + 'px';
+          }
+          if (progressBar) {
+            var ratio = Math.min(1, Math.max(0.08, centerY / stageRect.height));
+            progressBar.style.transform = 'scaleY(' + ratio.toFixed(3) + ')';
+          }
+        }
+
+        rows.forEach(function (row, idx) {
+          row.addEventListener('mouseenter', function () { setActiveStep(idx); });
+          row.addEventListener('click', function () { setActiveStep(idx); });
+        });
+
+        window.addEventListener('load', function () { setActiveStep(0); });
+        window.addEventListener('resize', function () {
+          var activeIdx = rows.findIndex(function (r) { return r.classList.contains('is-active'); });
+          setActiveStep(activeIdx >= 0 ? activeIdx : 0);
+        }, { passive: true });
+
+        window.__setSharpProcessStep = setActiveStep;
+      })();
+
+      // 5. Efeitos leves de IntersectionObserver (Barra leitura, Destaque traço, Tracejado, Rodapé revelado)
+      (function () {
+        if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+          var barras = document.querySelectorAll('[data-progresso-leitura]');
+          var pedido = 0;
+          var atualizarBarra = function () {
+            pedido = 0;
+            var total = document.documentElement.scrollHeight - window.innerHeight;
+            var parte = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+            barras.forEach(function (b) { b.style.setProperty('--progresso', parte.toFixed(4)); });
+          };
+          var pedir = function () { if (!pedido) pedido = requestAnimationFrame(atualizarBarra); };
+          window.addEventListener('scroll', pedir, { passive: true });
+          window.addEventListener('resize', pedir, { passive: true });
+          atualizarBarra();
+        }
+
+        var destaques = document.querySelectorAll('[data-destaque]');
+        if (destaques.length && 'IntersectionObserver' in window) {
+          var obsDestaque = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) e.target.classList.add('visivel');
+              else if (e.boundingClientRect.top > 0) e.target.classList.remove('visivel');
+            });
+          }, { rootMargin: '0px 0px -18% 0px' });
+          destaques.forEach(function (i) { obsDestaque.observe(i); });
+        } else {
+          destaques.forEach(function (i) { i.classList.add('visivel'); });
+        }
+
+        var corres = document.querySelectorAll('[data-corre]');
+        if (corres.length && 'IntersectionObserver' in window) {
+          var obsCorre = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { e.target.toggleAttribute('data-pausado', !e.isIntersecting); });
+          });
+          corres.forEach(function (l) { obsCorre.observe(l); });
+        }
+
+
+      })();
+
+      // 6. Anchor Links Synced With Lenis
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          var href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          var target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          if (lenisInstance) {
+            lenisInstance.scrollTo(target, { offset: -80, duration: 0.9 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 7. Lenis + GSAP ScrollTrigger + SplitText (Sincronizados no mesmo ticker, 60fps)
+      window.addEventListener('load', function () {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+        if (hasGsap) {
+          try {
+            gsap.registerPlugin(ScrollTrigger);
+            if (typeof SplitText !== 'undefined') gsap.registerPlugin(SplitText);
+          } catch (e) { hasGsap = false; }
+        } else {
+          document.documentElement.classList.remove('js');
+        }
+
+        try {
+          if (typeof Lenis !== 'undefined') {
+            lenisInstance = new Lenis({
+              lerp: 0.1,
+              smoothWheel: true,
+              wheelMultiplier: 1,
+              touchMultiplier: 1.5,
+              syncTouch: false
+            });
+
+            lenisInstance.on('scroll', function (e) {
+              updateHeader(e.scroll);
+              if (hasGsap) ScrollTrigger.update();
+            });
+
+            if (hasGsap) {
+              gsap.ticker.add(function (time) { lenisInstance.raf(time * 1000); });
+              gsap.ticker.lagSmoothing(0);
+            } else {
+              var raf = function (time) { lenisInstance.raf(time); requestAnimationFrame(raf); };
+              requestAnimationFrame(raf);
+            }
+          }
+        } catch (err) {}
+
+        if (!hasGsap) return;
+
+        try {
+          // A) HERO: Vídeo Full-Width no Fundo com Recuo + Parallax Vinculado ao Scroll
+          var heroBgWrap = document.getElementById('hero-bg-video-wrap');
+          if (heroBgWrap) {
+            gsap.fromTo(heroBgWrap,
+              { scale: 1.16, yPercent: -2 },
+              {
+                scale: 1.0,
+                yPercent: 10,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: '#sec-hero',
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.5
+                }
+              }
+            );
+          }
+
+          gsap.matchMedia().add('(min-width: 921px)', function () {
+            var heroLeft = document.getElementById('card-hero-1');
+            var heroRight = document.getElementById('card-hero-2');
+            if (heroLeft) {
+              gsap.to(heroLeft, {
+                y: -24, ease: 'none',
+                scrollTrigger: { trigger: '#sec-hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+              });
+            }
+            if (heroRight) {
+              gsap.to(heroRight, {
+                y: -24, ease: 'none',
+                scrollTrigger: { trigger: '#sec-hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+              });
+            }
+          });
+
+          // B) THE GAP: Transformação "Invisível -> Foco Sharp" via Feixe Laser no Scroll
+          var gapStage = document.getElementById('card-gap-visual');
+          var gapSharp = document.getElementById('gap-persona-sharp');
+          var gapBeam = document.getElementById('gap-shutter-beam');
+
+          if (gapStage && gapSharp && gapBeam) {
+            var shutterTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '#sec-gap',
+                start: 'top 76%',
+                end: 'bottom 42%',
+                scrub: 0.5
+              }
+            });
+
+            shutterTl.fromTo(gapSharp,
+              { clipPath: 'inset(0 84% 0 0)' },
+              { clipPath: 'inset(0 6% 0 0)', ease: 'none', duration: 1 }, 0
+            ).fromTo(gapBeam,
+              { left: '16%' },
+              { left: '94%', ease: 'none', duration: 1 }, 0
+            );
+
+            shutterTl.fromTo('#cad-corner-tl', { x: -16, y: -16, opacity: 0.3 }, { x: 0, y: 0, opacity: 1, duration: 0.5 }, 0.1)
+                     .fromTo('#cad-corner-tr', { x: 16, y: -16, opacity: 0.3 }, { x: 0, y: 0, opacity: 1, duration: 0.5 }, 0.1)
+                     .fromTo('#cad-corner-bl', { x: -16, y: 16, opacity: 0.3 }, { x: 0, y: 0, opacity: 1, duration: 0.5 }, 0.1)
+                     .fromTo('#cad-corner-br', { x: 16, y: 16, opacity: 0.3 }, { x: 0, y: 0, opacity: 1, duration: 0.5 }, 0.1);
+          }
+
+          // B2) FOUNDATION FIRST: Base trava primeiro, canais de demanda sobem depois
+          var foundBase = document.getElementById('foundation-base-frame');
+          var demandPods = document.querySelectorAll('#demand-pods-row .demand-pod');
+          if (foundBase && demandPods.length) {
+            var foundTl = gsap.timeline({
+              scrollTrigger: { trigger: '#sec-foundation', start: 'top 80%', once: true }
+            });
+            foundTl.from(foundBase, { y: 24, opacity: 0.3, duration: 0.7, ease: 'expo.out', clearProps: 'transform' })
+                   .from(demandPods, { y: 22, scale: 0.9, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.4)', clearProps: 'transform' }, '-=0.25');
+          }
+
+          // B3) CTA SHOWCASE: Janela central + celulares laterais sobem do envelope no scroll
+          var ctaCenter = document.getElementById('cta-center-window');
+          var ctaLeft = document.getElementById('cta-phone-left');
+          var ctaRight = document.getElementById('cta-phone-right');
+          if (ctaCenter) {
+            gsap.fromTo(ctaCenter, { y: 36 }, {
+              y: 0, ease: 'none',
+              scrollTrigger: { trigger: '#sec-cta-final', start: 'top 85%', end: 'bottom 70%', scrub: 0.5 }
+            });
+          }
+          if (ctaLeft) {
+            gsap.fromTo(ctaLeft, { y: 54, rotation: -15 }, {
+              y: 12, rotation: -10, ease: 'none',
+              scrollTrigger: { trigger: '#sec-cta-final', start: 'top 85%', end: 'bottom 70%', scrub: 0.5 }
+            });
+          }
+          if (ctaRight) {
+            gsap.fromTo(ctaRight, { y: 54, rotation: 15 }, {
+              y: 12, rotation: 10, ease: 'none',
+              scrollTrigger: { trigger: '#sec-cta-final', start: 'top 85%', end: 'bottom 70%', scrub: 0.5 }
+            });
+          }
+
+          // B4) efeito: imagens-no-titulo (Manifesto em #sec-proof com cápsulas e ícones entre palavras)
+          (function () {
+            var titulosImg = Array.prototype.slice.call(document.querySelectorAll('[data-imagens-no-titulo]'));
+            if (!titulosImg.length) return;
+            if (typeof SplitText === 'undefined') {
+              titulosImg.forEach(function (t) { t.classList.add('imagens-titulo--pronto'); });
+              return;
+            }
+            var PASSO = 0.032, LETRA = 0.34, ACENDE = 0.14;
+            var iniciarImgTitulo = function () {
+              titulosImg.forEach(function (titulo) {
+                try {
+                  var pecas = Array.prototype.slice.call(titulo.querySelectorAll('[data-palavra-imagem]'));
+                  var estados = pecas.map(function (el, k) {
+                    return {
+                      el: el,
+                      dentro: false,
+                      giro: el.classList.contains('palavra-imagem--icone') ? (k % 2 ? 4 : -4) : 0,
+                      lado: k % 2 ? 1 : -1
+                    };
+                  });
+                  var esconder = function (e, rapido) {
+                    gsap.to(e.el, { opacity: 0, scale: 0.3, rotation: 22 * e.lado, y: '0.3em', duration: rapido ? 0.3 : 0, ease: 'power2.in', overwrite: true });
+                  };
+                  var mostrar = function (e) {
+                    gsap.to(e.el, { scale: 1, rotation: e.giro, y: 0, duration: 1, ease: 'elastic.out(1, 0.5)', overwrite: true });
+                    gsap.to(e.el, { opacity: 1, duration: 0.25, ease: 'power1.out' });
+                  };
+                  var tl = null, letras = [];
+                  var atualizar = function (st) {
+                    if (!letras.length) return;
+                    var total = PASSO * (letras.length - 1) + LETRA;
+                    estados.forEach(function (e) {
+                      var antes = letras.filter(function (l) {
+                        return l.compareDocumentPosition(e.el) & Node.DOCUMENT_POSITION_FOLLOWING;
+                      }).length;
+                      var dentro = st.progress >= (PASSO * Math.max(0, antes - 1) + ACENDE) / total;
+                      if (dentro === e.dentro) return;
+                      e.dentro = dentro;
+                      if (dentro) mostrar(e); else esconder(e, true);
+                    });
+                  };
+                  SplitText.create(titulo, {
+                    type: 'words,chars',
+                    autoSplit: true,
+                    onSplit: function (self) {
+                      if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(); tl.kill(); }
+                      letras = self.chars;
+                      var estilo = getComputedStyle(titulo);
+                      var tom = estilo.color;
+                      var acento = estilo.getPropertyValue('--imagens-titulo-acento').trim() || '#B7EB2B';
+                      gsap.set(letras, { opacity: 0.16, yPercent: 18 });
+                      estados.forEach(function (e) { e.dentro = false; esconder(e, false); });
+                      tl = gsap.timeline({
+                        scrollTrigger: { trigger: titulo, start: 'top 82%', end: 'top 38%', scrub: 0.4, onUpdate: atualizar, onRefresh: atualizar }
+                      });
+                      tl.to(letras, {
+                        keyframes: [
+                          { opacity: 1, yPercent: 0, color: acento, duration: 0.14 },
+                          { color: tom, duration: 0.20 }
+                        ],
+                        ease: 'none',
+                        stagger: PASSO
+                      });
+                      titulo.classList.add('imagens-titulo--pronto');
+                    }
+                  });
+                } catch (err) {
+                  titulo.classList.add('imagens-titulo--pronto');
+                }
+              });
+              ScrollTrigger.refresh();
+            };
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(iniciarImgTitulo);
+            } else {
+              iniciarImgTitulo();
+            }
+          })();
+
+                    // B5) PROCESS TIMELINE: Desliza a curva luminosa e acende cada etapa (01 -> 05) no scroll
+          var procRows = document.querySelectorAll('#process-steps-list .process-row');
+          if (procRows.length && typeof window.__setSharpProcessStep === 'function') {
+            procRows.forEach(function (row, idx) {
+              ScrollTrigger.create({
+                trigger: row,
+                start: 'top 60%',
+                end: 'bottom 40%',
+                onEnter: function () { window.__setSharpProcessStep(idx); },
+                onEnterBack: function () { window.__setSharpProcessStep(idx); }
+              });
+            });
+          }
+
+                    // B6) FAQ PHONE CHAT: Mão segurando celular + mensagens chegando em sequência no scroll
+          var faqRig = document.getElementById('faq-hand-rig');
+          var chatSteps = document.querySelectorAll('#faq-chat-thread [data-chat-step]');
+          if (faqRig && chatSteps.length) {
+            gsap.fromTo(faqRig,
+              { y: 24, rotateZ: -3 },
+              {
+                y: -8, rotateZ: 1.5, ease: 'none',
+                scrollTrigger: { trigger: '#sec-faq', start: 'top 80%', end: 'bottom 55%', scrub: 0.5 }
+              }
+            );
+            var chatTl = gsap.timeline({
+              scrollTrigger: { trigger: '#sec-faq', start: 'top 74%', end: 'center 38%', scrub: 0.45 }
+            });
+            chatSteps.forEach(function (step, i) {
+              chatTl.fromTo(step,
+                { opacity: 0, y: 16, scale: 0.92 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power2.out' },
+                i * 0.22
+              );
+            });
+          }
+
+          // C) efeito: cards-que-se-levantam (Bento Capabilities em 3D)
+          gsap.matchMedia().add({
+            computador: '(min-width: 768px)',
+            celular: '(max-width: 767px)'
+          }, function (ctx) {
+            var celular = ctx.conditions.celular;
+            var angulo = celular ? 28 : 48;
+            document.querySelectorAll('[data-levanta]').forEach(function (grupo) {
+              gsap.from(grupo.children, {
+                rotationX: angulo,
+                y: 26,
+                transformOrigin: '50% 100%',
+                transformPerspective: celular ? 900 : 0,
+                duration: 0.95,
+                ease: 'expo.out',
+                stagger: 0.09,
+                clearProps: 'transform',
+                scrollTrigger: { trigger: grupo, start: 'top 86%', once: true }
+              });
+            });
+          });
+
+          // D) efeito: entrada-em-cascata (Process, Difference, FAQ)
+          document.querySelectorAll('[data-cascata]').forEach(function (grupo) {
+            gsap.from(grupo.children, {
+              y: 16,
+              scale: 0.98,
+              duration: 0.72,
+              ease: 'expo.out',
+              stagger: 0.065,
+              clearProps: 'transform',
+              scrollTrigger: { trigger: grupo, start: 'top 88%', once: true }
+            });
+          });
+
+          // E) efeito: traco-que-se-desenha (SVGs com data-traco)
+          document.querySelectorAll('[data-traco]').forEach(function (svg) {
+            svg.querySelectorAll('path').forEach(function (p) {
+              var len = p.getTotalLength ? Math.ceil(p.getTotalLength()) : 600;
+              gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, {
+                strokeDashoffset: 0,
+                duration: 1.25,
+                ease: 'power2.inOut',
+                scrollTrigger: { trigger: svg, start: 'top 88%', once: true }
+              });
+            });
+          });
+
+          // F) efeito: revelacao-de-titulo (SplitText letra a letra no scroll)
+          if (typeof SplitText !== 'undefined') {
+            var iniciarRevela = function () {
+              document.querySelectorAll('[data-revela]').forEach(function (titulo) {
+                try {
+                  SplitText.create(titulo, {
+                    type: 'words,chars',
+                    autoSplit: true,
+                    onSplit: function (self) {
+                      gsap.set(self.chars, { opacity: 0.22, yPercent: 14 });
+                      var tl = gsap.timeline({
+                        scrollTrigger: { trigger: titulo, start: 'top 86%', end: 'bottom 58%', scrub: 0.35 }
+                      });
+                      self.chars.forEach(function (letra, i) {
+                        tl.to(letra, { opacity: 1, yPercent: 0, duration: 0.22, ease: 'none' }, i * 0.028);
+                      });
+                    }
+                  });
+                } catch (err) {}
+              });
+              ScrollTrigger.refresh();
+            };
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(iniciarRevela);
+            } else {
+              iniciarRevela();
+            }
+          } else {
+            ScrollTrigger.refresh();
+          }
+        } catch (err) {}
+      });
+    })();
+  </script>
+</body>
+</html>
